@@ -134,11 +134,17 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_mgv58")
 text = "Female"
 
-[node name="Customize" type="Button" parent="UI/Content/ProfileBox/GenderRow" unique_id=2062507455]
+[node name="NonBinary" type="Button" parent="UI/Content/ProfileBox/GenderRow"]
 unique_name_in_owner = true
 layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_mgv58")
+text = "Non-binary"
+
+[node name="Customize" type="Button" parent="UI/Content/ProfileBox" unique_id=2062507455]
+layout_mode = 2
+size_flags_horizontal = 0
+toggle_mode = true
 text = "Customize"
 
 [node name="CustomizeBox" type="VBoxContainer" parent="UI/Content/ProfileBox" unique_id=635212209]
@@ -166,11 +172,6 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_inhhd")
 text = "Masculine"
 
-[node name="LinkGender" type="CheckBox" parent="UI/Content/ProfileBox/CustomizeBox" unique_id=1803854561]
-unique_name_in_owner = true
-layout_mode = 2
-button_pressed = true
-text = "Link gender to body"
 
 [node name="AppearanceBox" type="VBoxContainer" parent="UI/Content" unique_id=1872450931]
 layout_mode = 1
@@ -218,5 +219,4 @@ light_energy = 0.35
 [connection signal="button_pressed" from="UI/Content/FamilyBox" to="EditorFamily" method="_set_current_member"]
 [connection signal="button_removed" from="UI/Content/FamilyBox" to="EditorFamily" method="_remove_member"]
 [connection signal="type_selected" from="UI/Content/FamilyBox/AddMember" to="EditorFamily" method="_create_member"]
-[connection signal="body_gender_changed" from="UI/Content/ProfileBox" to="UI/Content/AppearanceBox" method="_mirror_gender_slider"]
-[connection signal="toggled" from="UI/Content/ProfileBox/GenderRow/Customize" to="UI/Content/ProfileBox/CustomizeBox" method="set_visible"]
+[connection signal="toggled" from="UI/Content/ProfileBox/Customize" to="UI/Content/ProfileBox/CustomizeBox" method="set_visible"]

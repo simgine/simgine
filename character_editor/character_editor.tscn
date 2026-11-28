@@ -141,15 +141,10 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_mgv58")
 text = "Non-binary"
 
-[node name="Customize" type="Button" parent="UI/Content/ProfileBox" unique_id=2062507455]
+[node name="CustomizeBox" type="FoldableContainer" parent="UI/Content/ProfileBox" unique_id=635212209]
 layout_mode = 2
-size_flags_horizontal = 0
-toggle_mode = true
-text = "Customize"
-
-[node name="CustomizeBox" type="VBoxContainer" parent="UI/Content/ProfileBox" unique_id=635212209]
-visible = false
-layout_mode = 2
+folded = true
+title = "Customize"
 
 [node name="AnimationsRow" type="HBoxContainer" parent="UI/Content/ProfileBox/CustomizeBox" unique_id=812293696]
 layout_mode = 2
@@ -219,4 +214,3 @@ light_energy = 0.35
 [connection signal="button_pressed" from="UI/Content/FamilyBox" to="EditorFamily" method="_set_current_member"]
 [connection signal="button_removed" from="UI/Content/FamilyBox" to="EditorFamily" method="_remove_member"]
 [connection signal="type_selected" from="UI/Content/FamilyBox/AddMember" to="EditorFamily" method="_create_member"]
-[connection signal="toggled" from="UI/Content/ProfileBox/Customize" to="UI/Content/ProfileBox/CustomizeBox" method="set_visible"]

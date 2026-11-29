@@ -2,7 +2,7 @@ extends VBoxContainer
 ## The appearance section of the character editor.
 ##
 ## Shows the [AppearanceTabs] for each [CharacterVisual] type and keeps
-## them in sync with the member's look.
+## them in sync with the member's appearance.
 
 var _current_tabs: AppearanceTabs
 

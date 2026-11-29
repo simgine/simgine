@@ -25,7 +25,7 @@ extends Resource
 ## All clips, keyed by [member name].
 ##
 ## [Array] holds [AnimationClip]s with that name.
-## Automatically loaded on first access.
+## Read-only, automatically loaded on first access.
 static var clips: Dictionary[StringName, Array]:
 	get:
 		if clips.is_empty():
@@ -39,6 +39,11 @@ static var clips: Dictionary[StringName, Array]:
 static func _load_all() -> Dictionary[StringName, Array]:
 	var loaded_clips: Dictionary[StringName, Array]
 	_load_recursively("res://characters/animations/", loaded_clips)
+
+	for clip_name in loaded_clips:
+		loaded_clips[clip_name].make_read_only()
+	loaded_clips.make_read_only()
+
 	return loaded_clips
 
 

@@ -4,19 +4,19 @@ extends VBoxContainer
 ## Shows the [AppearanceTabs] for each [CharacterVisual] type and keeps
 ## them in sync with the member's appearance.
 
+signal modifier_changed(key: StringName, value: float)
+signal item_applied(item: LookItem, swatch: LookSwatch)
+signal item_deselected(item: LookItem)
+
 var _current_tabs: AppearanceTabs
 
 ## Cached tab sets for different [CharacterVisual] types.
 var _visual_tabs: Dictionary[GDScript, AppearanceTabs]
 
 
-func _on_current_member_changed(previous: Character, current: Character) -> void:
-	if previous:
-		var previous_tabs := _visual_tabs[previous.visual.get_script()]
-		_disconnect_visual(previous_tabs, previous.visual)
-
-	Log.debug("Loading appearance for '%s'", current.name)
-	var visual := current.visual
+func _load_state(member: Character) -> void:
+	Log.debug("Loading appearance for '%s'", member.name)
+	var visual := member.visual
 	var key: GDScript = visual.get_script()
 	if not _visual_tabs.has(key):
 		_visual_tabs[key] = _create_tabs(visual.load_metadata())
@@ -29,27 +29,11 @@ func _on_current_member_changed(previous: Character, current: Character) -> void
 		_current_tabs = tabs
 		tabs.show()
 
-	_connect_visual(tabs, visual)
 	tabs.load_state(visual)
 
 
-static func _disconnect_visual(tabs: AppearanceTabs, visual: CharacterVisual) -> void:
-	tabs.body_tabs.modifier_changed.disconnect(visual.set_modifier)
-	tabs.features_tabs.item_applied.disconnect(visual.look.apply)
-	tabs.features_tabs.item_deselected.disconnect(visual.look.remove)
-	tabs.wardrobe_tabs.item_applied.disconnect(visual.look.apply)
-	tabs.wardrobe_tabs.item_deselected.disconnect(visual.look.remove)
-	visual.look.item_removed.disconnect(tabs.deselect_item)
-
-
-static func _connect_visual(tabs: AppearanceTabs, visual: CharacterVisual) -> void:
-	tabs.body_tabs.modifier_changed.connect(visual.set_modifier)
-	tabs.features_tabs.item_applied.connect(visual.look.apply)
-	tabs.features_tabs.item_deselected.connect(visual.look.remove)
-	tabs.wardrobe_tabs.item_applied.connect(visual.look.apply)
-	tabs.wardrobe_tabs.item_deselected.connect(visual.look.remove)
-	# Sync removals to UI since adding one item might remove another.
-	visual.look.item_removed.connect(tabs.deselect_item)
+func _deselect_item(item: LookItem) -> void:
+	_current_tabs.deselect_item(item)
 
 
 func _create_tabs(metadata: CharacterVisual.Metadata) -> AppearanceTabs:
@@ -68,5 +52,11 @@ func _create_tabs(metadata: CharacterVisual.Metadata) -> AppearanceTabs:
 	tabs.features_tabs.populate(metadata.items)
 	tabs.wardrobe_tabs.populate(metadata.items)
 	tabs.thumbnail_renderer.load_scene(metadata.thumbnail_scene_path)
+
+	tabs.body_tabs.modifier_changed.connect(modifier_changed.emit)
+	tabs.features_tabs.item_applied.connect(item_applied.emit)
+	tabs.features_tabs.item_deselected.connect(item_deselected.emit)
+	tabs.wardrobe_tabs.item_applied.connect(item_applied.emit)
+	tabs.wardrobe_tabs.item_deselected.connect(item_deselected.emit)
 
 	return tabs

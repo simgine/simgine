@@ -4,7 +4,10 @@ extends Node3D
 signal member_added(character: Character)
 
 ## Emitted when the selected member changes.
-signal current_member_changed(previous: Character, current: Character)
+signal current_member_changed(member: Character)
+
+## Emitted when an item is removed from the current member's look.
+signal item_removed(item: LookItem)
 
 ## The character currently shown on the scene.
 ##
@@ -39,11 +42,40 @@ func _set_current_member(index: int) -> void:
 	if _current_member == member:
 		return
 
-	var previous := _current_member
-	if previous:
-		previous.visible = false
+	if _current_member:
+		_current_member.visual.look.item_removed.disconnect(item_removed.emit)
+		_current_member.hide()
 
 	Log.info("Selecting '%s'", member.name)
 	_current_member = member
-	_current_member.visible = true
-	current_member_changed.emit(previous, _current_member)
+	_current_member.show()
+	_current_member.visual.look.item_removed.connect(item_removed.emit)
+	current_member_changed.emit(_current_member)
+
+
+func _set_first_name(value: String) -> void:
+	_current_member.first_name = value
+
+
+func _set_last_name(value: String) -> void:
+	_current_member.last_name = value
+
+
+func _set_gender(value: Character.Gender) -> void:
+	_current_member.gender = value
+
+
+func _set_animation_style(value: CharacterVisual.AnimationStyle) -> void:
+	_current_member.visual.anim_style = value
+
+
+func _set_modifier(key: StringName, value: float) -> void:
+	_current_member.visual.set_modifier(key, value)
+
+
+func _apply_item(item: LookItem, swatch: LookSwatch) -> void:
+	_current_member.visual.look.apply(item, swatch)
+
+
+func _remove_item(item: LookItem) -> void:
+	_current_member.visual.look.remove(item)

@@ -1,7 +1,7 @@
 extends VBoxContainer
 
-@export var _gender_group: ButtonGroup
-@export var _animation_group: ButtonGroup
+signal gender_changed(value: Character.Gender)
+signal animation_style_changed(value: CharacterVisual.AnimationStyle)
 
 @onready var _first_name_edit: LineEdit = %FirstName
 @onready var _last_name_edit: LineEdit = %LastName
@@ -17,26 +17,11 @@ extends VBoxContainer
 }
 
 
-func _on_current_member_changed(previous: Character, current: Character) -> void:
-	if previous:
-		_disconnect_character()
-
-	_load_state(current)
-	_connect_character(current)
-
-
-func _disconnect_character() -> void:
-	_first_name_edit.text_changed.disconnect(_set_first_name)
-	_last_name_edit.text_changed.disconnect(_set_last_name)
-	_gender_group.pressed.disconnect(_set_gender)
-	_animation_group.pressed.disconnect(_set_animation)
-
-
-func _connect_character(character: Character) -> void:
-	_first_name_edit.text_changed.connect(_set_first_name.bind(character))
-	_last_name_edit.text_changed.connect(_set_last_name.bind(character))
-	_gender_group.pressed.connect(_set_gender.bind(character))
-	_animation_group.pressed.connect(_set_animation.bind(character))
+func _ready() -> void:
+	for gender in _gender_buttons:
+		_gender_buttons[gender].pressed.connect(gender_changed.emit.bind(gender))
+	for style in _animation_buttons:
+		_animation_buttons[style].pressed.connect(animation_style_changed.emit.bind(style))
 
 
 func _load_state(character: Character) -> void:
@@ -44,19 +29,3 @@ func _load_state(character: Character) -> void:
 	_last_name_edit.text = character.last_name
 	_gender_buttons[character.gender].button_pressed = true
 	_animation_buttons[character.visual.anim_style].button_pressed = true
-
-
-func _set_first_name(value: String, character: Character) -> void:
-	character.first_name = value
-
-
-func _set_last_name(value: String, character: Character) -> void:
-	character.last_name = value
-
-
-func _set_gender(button: Button, character: Character) -> void:
-	character.gender = _gender_buttons.find_key(button)
-
-
-func _set_animation(button: Button, character: Character) -> void:
-	character.visual.anim_style = _animation_buttons.find_key(button)

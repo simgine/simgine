@@ -19,7 +19,7 @@ func _on_current_member_changed(previous: Character, current: Character) -> void
 	var visual := current.visual
 	var key: GDScript = visual.get_script()
 	if not _visual_tabs.has(key):
-		_visual_tabs[key] = _create_tabs(visual)
+		_visual_tabs[key] = _create_tabs(visual.load_metadata())
 
 	var tabs := _visual_tabs[key]
 	if _current_tabs != tabs:
@@ -52,7 +52,7 @@ static func _connect_visual(tabs: AppearanceTabs, visual: CharacterVisual) -> vo
 	visual.look.item_removed.connect(tabs.deselect_item)
 
 
-func _create_tabs(visual: CharacterVisual) -> AppearanceTabs:
+func _create_tabs(metadata: CharacterVisual.Metadata) -> AppearanceTabs:
 	const APPEARANCE_TABS := preload("res://character_editor/appearance/appearance_tabs.tscn")
 	var tabs: AppearanceTabs = APPEARANCE_TABS.instantiate()
 
@@ -60,12 +60,13 @@ func _create_tabs(visual: CharacterVisual) -> AppearanceTabs:
 	# since we access @onready members later.
 	add_child(tabs)
 
-	tabs.body_tabs.populate(visual)
-
-	var items := LookItem.load_from(visual.get_item_dir())
-	tabs.features_tabs.populate(items)
-	tabs.wardrobe_tabs.populate(items)
-
-	tabs.thumbnail_renderer.load_scene(visual.get_thumbnail_scene_path())
+	tabs.body_tabs.populate(
+		metadata.modifiers,
+		metadata.left_modifier_suffix,
+		metadata.right_modifier_suffix,
+	)
+	tabs.features_tabs.populate(metadata.items)
+	tabs.wardrobe_tabs.populate(metadata.items)
+	tabs.thumbnail_renderer.load_scene(metadata.thumbnail_scene_path)
 
 	return tabs

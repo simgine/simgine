@@ -94,9 +94,11 @@ func _detach_item(item: LookItem) -> void
 func get_item_mesh(_item: LookItem) -> MeshInstance3D
 
 
-## Returns a directory where to search for [LookItem] resources.
+## Loads appearance metadata.
+##
+## The node should be ready before calling this.
 @abstract
-func get_item_dir() -> String
+func load_metadata() -> Metadata
 
 
 ## Returns a directory where to search for [Pose] resources.
@@ -104,36 +106,11 @@ func get_item_dir() -> String
 func get_pose_dir() -> String
 
 
-## Returns the path to the scene of the model used to preview [LookItem]s.
-##
-## The scene's root must be a [CharacterVisual].
-@abstract
-func get_thumbnail_scene_path() -> String
-
-
 ## Returns the visual's skeleton profile identifier, e.g. "SkeletonProfileHumanoid".
 ##
 ## Used to filter [AnimationClip]s by [member AnimationClip.skeleton_profile].
 @abstract
 func get_skeleton_profile() -> StringName
-
-
-## Returns the parameters for the body modifiers supported by this visual.
-##
-## All parameters of a category are contiguous. The character editor relies on this ordering.
-## The node should be ready before calling this.
-@abstract
-func get_modifier_params() -> Array[BodyModifierParams]
-
-
-## Returns the suffix used to reference the left value of a sided modifier.
-@abstract
-func get_left_modifier_suffix() -> StringName
-
-
-## Returns the suffix used to reference the right value of a sided modifier.
-@abstract
-func get_right_modifier_suffix() -> StringName
 
 
 ## Returns the position of the given bone in world space.
@@ -166,3 +143,22 @@ func _apply_modifier(key: StringName, value: float) -> void
 ## The node should be ready before calling this.
 @abstract
 func set_pose(pose: Pose) -> void
+
+
+class Metadata:
+	## Available look items, grouped by slot.
+	var items: Array[LookItem]
+
+	## Supported body modifiers, grouped by category.
+	var modifiers: Array[BodyModifierParams]
+
+	## Suffix appended to a modifier's base key to address its left-side value.
+	var left_modifier_suffix: StringName
+
+	## Suffix appended to a modifier's base key to address its right-side value.
+	var right_modifier_suffix: StringName
+
+	## Path to the scene of the model used to preview [LookItem]s.
+	##
+	## Its root must be a [CharacterVisual].
+	var thumbnail_scene_path: String

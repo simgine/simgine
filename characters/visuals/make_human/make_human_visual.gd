@@ -80,23 +80,25 @@ func get_item_mesh(item: LookItem) -> MeshInstance3D:
 	return attachment.instance if attachment else null
 
 
-func get_item_dir() -> String:
-	return "res://characters/visuals/make_human/items/"
+func load_metadata() -> Metadata:
+	var metadata := Metadata.new()
+	metadata.items = LookItem.load_from("res://characters/visuals/make_human/items/")
+	metadata.modifiers = _load_modifier_params()
+	metadata.left_modifier_suffix = "/left"
+	metadata.right_modifier_suffix = "/right"
+	metadata.thumbnail_scene_path = "res://characters/visuals/make_human/make_human_thumbnail_scene.tscn"
+	return metadata
 
 
 func get_pose_dir() -> String:
 	return "res://characters/visuals/make_human/data/poses/"
 
 
-func get_thumbnail_scene_path() -> String:
-	return "res://characters/visuals/make_human/make_human_thumbnail_scene.tscn"
-
-
 func get_skeleton_profile() -> StringName:
 	return "SkeletonProfileHumanoid"
 
 
-func get_modifier_params() -> Array[BodyModifierParams]:
+func _load_modifier_params() -> Array[BodyModifierParams]:
 	var params: Array[BodyModifierParams]
 	var body := body_instance.body
 	if not body or not body.target_registry or not body.macro_registry:
@@ -175,14 +177,6 @@ static func _add_modifier_params(
 
 	result.append(BodyModifierParams.new(modifier, value_range, default_value, has_left_and_right))
 	modifiers.erase(modifier_name)
-
-
-func get_left_modifier_suffix() -> StringName:
-	return "/left"
-
-
-func get_right_modifier_suffix() -> StringName:
-	return "/right"
 
 
 func get_bone_position(bone_name: String) -> Vector3:

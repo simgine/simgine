@@ -4,13 +4,15 @@ extends TabContainer
 signal modifier_changed(key: StringName, value: float)
 
 
-func populate(visual: CharacterVisual) -> void:
+func populate(
+	modifiers: Array[BodyModifierParams],
+	left_suffix: StringName,
+	right_suffix: StringName,
+) -> void:
 	var current_category: ModifierCategory = null
 	var list: ModifierList
 
-	var left_suffix := visual.get_left_modifier_suffix()
-	var right_suffix := visual.get_right_modifier_suffix()
-	for param in visual.get_modifier_params():
+	for param in modifiers:
 		# Backends emit modifiers grouped by category,
 		# so a new tab starts when the category changes.
 		if param.modifier.category != current_category:

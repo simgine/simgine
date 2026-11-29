@@ -81,8 +81,9 @@ func _detach_item(item: LookItem) -> void
 func get_item_mesh(_item: LookItem) -> MeshInstance3D
 
 
-## Loads appearance metadata.
+## Loads appearance metadata for this visual backend.
 ##
+## The result is not cached, use [VisualMetadataCache] for repeated lookups.
 ## The node should be ready before calling this.
 @abstract
 func load_metadata() -> Metadata

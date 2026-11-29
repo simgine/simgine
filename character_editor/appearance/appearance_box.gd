@@ -1,3 +1,4 @@
+class_name AppearanceBox
 extends VBoxContainer
 ## The appearance section of the character editor.
 ##
@@ -7,6 +8,8 @@ extends VBoxContainer
 signal modifier_changed(key: StringName, value: float)
 signal item_selected(item: LookItem, swatch: LookSwatch)
 signal item_deselected(item: LookItem)
+
+var metadata_cache: VisualMetadataCache
 
 var _current_tabs: AppearanceTabs
 
@@ -19,7 +22,7 @@ func _load_state(member: Character) -> void:
 	var visual := member.visual
 	var key: GDScript = visual.get_script()
 	if not _visual_tabs.has(key):
-		_visual_tabs[key] = _create_tabs(visual.load_metadata())
+		_visual_tabs[key] = _create_tabs(metadata_cache.get_or_load(visual))
 
 	var tabs := _visual_tabs[key]
 	if _current_tabs != tabs:

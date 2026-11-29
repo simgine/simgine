@@ -212,7 +212,7 @@ light_energy = 0.35
 [connection signal="member_added" from="EditorFamily" to="UI/Content/FamilyBox" method="_create_button"]
 [connection signal="button_pressed" from="UI/Content/FamilyBox" to="EditorFamily" method="_set_current_member"]
 [connection signal="button_removed" from="UI/Content/FamilyBox" to="EditorFamily" method="_remove_member"]
-[connection signal="type_selected" from="UI/Content/FamilyBox/AddMember" to="EditorFamily" method="_create_member"]
+[connection signal="type_selected" from="UI/Content/FamilyBox/AddMember" to="EditorFamily" method="create_member"]
 [connection signal="text_changed" from="UI/Content/ProfileBox/NameRow/FirstName" to="EditorFamily" method="_set_first_name"]
 [connection signal="text_changed" from="UI/Content/ProfileBox/NameRow/LastName" to="EditorFamily" method="_set_last_name"]
 [connection signal="gender_changed" from="UI/Content/ProfileBox" to="EditorFamily" method="_set_gender"]

@@ -1,3 +1,4 @@
+class_name EditorFamily
 extends Node3D
 
 ## Emitted when a member is created and added to the family.
@@ -15,7 +16,7 @@ signal item_removed(item: LookItem)
 var _current_member: Character
 
 
-func _create_member(character_type: CharacterType) -> void:
+func create_member(character_type: CharacterType) -> void:
 	const DEFAULT_POSE: Pose = preload(
 		"res://characters/visuals/make_human/data/poses/callharvey3d_standingnatural/standingnatural.tres"
 	)
@@ -54,28 +55,35 @@ func _set_current_member(index: int) -> void:
 
 
 func _set_first_name(value: String) -> void:
-	_current_member.first_name = value
+	if _current_member:
+		_current_member.first_name = value
 
 
 func _set_last_name(value: String) -> void:
-	_current_member.last_name = value
+	if _current_member:
+		_current_member.last_name = value
 
 
 func _set_gender(value: Character.Gender) -> void:
-	_current_member.gender = value
+	if _current_member:
+		_current_member.gender = value
 
 
 func _set_animation_style(value: CharacterVisual.AnimationStyle) -> void:
-	_current_member.visual.anim_style = value
+	if _current_member:
+		_current_member.visual.anim_style = value
 
 
 func _set_modifier(key: StringName, value: float) -> void:
-	_current_member.visual.set_modifier(key, value)
+	if _current_member:
+		_current_member.visual.set_modifier(key, value)
 
 
 func _apply_item(item: LookItem, swatch: LookSwatch) -> void:
-	_current_member.visual.look.apply(item, swatch)
+	if _current_member:
+		_current_member.visual.look.apply(item, swatch)
 
 
 func _remove_item(item: LookItem) -> void:
-	_current_member.visual.look.remove(item)
+	if _current_member:
+		_current_member.visual.look.remove(item)

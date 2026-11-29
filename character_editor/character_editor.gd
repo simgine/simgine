@@ -1,8 +1,13 @@
 extends Node
 
+@onready var _family: EditorFamily = $EditorFamily
+@onready var _add_member_button: AddMemberButton = %AddMember
+
 
 func _ready() -> void:
-	# The editor should always open with at least one character.
-	var add_button: AddMemberButton = %AddMember
-	add_button.populate(CharacterType.load_all())
-	add_button.get_popup().index_pressed.emit(0)
+	var types := CharacterType.load_all()
+	if types.is_empty():
+		_add_member_button.disabled = true
+	else:
+		_add_member_button.populate(types)
+		_family.create_member(types[0])

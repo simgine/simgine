@@ -3,20 +3,22 @@ extends UpMenuButton
 
 signal type_selected(character_type: CharacterType)
 
-var _types: Array[CharacterType] = CharacterType.load_all()
-
 
 func _ready() -> void:
 	super()
-
-	for type in _types:
-		get_popup().add_item(type.name)
-		Log.debug("Added '%s' to menu", type.name)
-
 	get_popup().index_pressed.connect(_emit_type_selected)
 
 
+func populate(types: Array[CharacterType]) -> void:
+	var popup := get_popup()
+	popup.clear()
+	for type in types:
+		Log.debug("Adding '%s' to menu", type.name)
+		popup.add_item(type.name)
+		popup.set_item_metadata(popup.item_count - 1, type)
+
+
 func _emit_type_selected(index: int) -> void:
-	var type := _types[index]
+	var type := get_popup().get_item_metadata(index) as CharacterType
 	Log.info("Selected '%s'", type.name)
 	type_selected.emit(type)

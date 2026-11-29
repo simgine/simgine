@@ -9,9 +9,6 @@ enum AnimationStyle {
 	MASCULINE,
 }
 
-## Emitted when the attached items or their swatches change.
-signal look_changed
-
 ## Emitted when the body modifiers change.
 signal body_changed
 
@@ -39,13 +36,11 @@ func _set_look(new_look: CharacterLook) -> void:
 	if not is_node_ready():
 		return
 
-	var changed := false
 	Log.trace("Removing old look")
 	_disconnect_look(previous)
 	for item in previous.items:
 		if item and not look.items.has(item):
 			_detach_item(item)
-			changed = true
 
 	Log.trace("Adding new look")
 	_connect_look(look)
@@ -53,24 +48,16 @@ func _set_look(new_look: CharacterLook) -> void:
 		var swatch := look.get_swatch(item)
 		if not previous.items.has(item) or previous.get_swatch(item) != swatch:
 			_apply_item(item, swatch)
-			changed = true
-
-	if changed:
-		look_changed.emit()
 
 
 func _connect_look(new_look: CharacterLook) -> void:
 	new_look.item_applied.connect(_apply_item)
 	new_look.item_removed.connect(_detach_item)
-	new_look.item_applied.connect(look_changed.emit.unbind(2))
-	new_look.item_removed.connect(look_changed.emit.unbind(1))
 
 
 func _disconnect_look(old_look: CharacterLook) -> void:
 	old_look.item_applied.disconnect(_apply_item)
 	old_look.item_removed.disconnect(_detach_item)
-	old_look.item_applied.disconnect(look_changed.emit)
-	old_look.item_removed.disconnect(look_changed.emit)
 
 
 ## Attaches item's visual if missing and applies its swatch.

@@ -22,10 +22,10 @@ func test_proxy_swatch() -> void:
 	var hair := visual.get_item_mesh(PONYTAIL)
 	var original := hair.get_active_material(0)
 	var swatch_material := load(PONYTAIL_BLACK.asset_path) as Material
-	var changes: Array[Material]
-	visual.look_changed.connect(
+	var changes: Array[LookSwatch]
+	visual.look.changed.connect(
 		func() -> void:
-			changes.append(hair.get_active_material(0)),
+			changes.append(visual.look.get_swatch(PONYTAIL)),
 	)
 
 	visual.look.apply(PONYTAIL, PONYTAIL_BLACK)
@@ -34,7 +34,7 @@ func test_proxy_swatch() -> void:
 
 	visual.look.apply(PONYTAIL, null)
 	assert_eq(hair.get_active_material(0), original)
-	assert_eq(changes, [swatch_material, original])
+	assert_eq(changes, [PONYTAIL_BLACK, null])
 
 
 func test_look_replacement() -> void:

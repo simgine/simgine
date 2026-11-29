@@ -15,7 +15,7 @@ func _ready() -> void:
 
 func connect_visual(visual: CharacterVisual) -> void:
 	# Wait for queued rebuilds before reading the head position.
-	visual.look_changed.connect(_refresh.bind(visual), CONNECT_DEFERRED)
+	visual.look.changed.connect(_refresh.bind(visual), CONNECT_DEFERRED)
 	visual.body_changed.connect(_refresh.bind(visual), CONNECT_DEFERRED)
 
 	# Rendering immediately after a scene change can capture an empty portrait.

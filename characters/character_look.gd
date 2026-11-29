@@ -20,6 +20,9 @@ signal item_removed(item: LookItem)
 
 
 func _init() -> void:
+	item_applied.connect(changed.emit.unbind(2))
+	item_removed.connect(changed.emit.unbind(1))
+
 	# Each instantiated scene should have independent look.
 	set_local_to_scene(true)
 

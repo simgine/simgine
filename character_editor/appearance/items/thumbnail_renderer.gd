@@ -64,7 +64,11 @@ func _render_thumbnail(request: ThumbnailRequest) -> void:
 	var slot := item.slot
 	var camera := _visual.get_node_or_null(slot.thumbnail_camera) as Camera3D
 	if not camera:
-		Log.error("Preview camera '%s' of the '%s' slot is missing", slot.thumbnail_camera, slot.name)
+		Log.error(
+			"Preview camera '%s' of the '%s' slot is missing",
+			slot.thumbnail_camera,
+			slot.name,
+		)
 		return
 
 	camera.current = true

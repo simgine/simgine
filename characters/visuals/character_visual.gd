@@ -104,11 +104,6 @@ func get_item_dir() -> String
 func get_pose_dir() -> String
 
 
-## Returns the directory where to recursively search for [BodyModifier] resources.
-@abstract
-func get_modifiers_dir() -> String
-
-
 ## Returns the path to the scene of the model used to preview [LookItem]s.
 ##
 ## The scene's root must be a [CharacterVisual].
@@ -123,16 +118,12 @@ func get_thumbnail_scene_path() -> String
 func get_skeleton_profile() -> StringName
 
 
-## Resolves the given [BodyModifier] resources into value parameters.
+## Returns the parameters for the body modifiers supported by this visual.
 ##
-## The returned parameters are grouped by category. I.e. all parameters of a
-## category are contiguous. The character editor relies on this ordering.
-##
-## All matched modifiers will be removed from [param modifiers].
+## All parameters of a category are contiguous. The character editor relies on this ordering.
+## The node should be ready before calling this.
 @abstract
-func resolve_modifier_params(
-	modifiers: Dictionary[StringName, BodyModifier]
-) -> Array[BodyModifierParams]
+func get_modifier_params() -> Array[BodyModifierParams]
 
 
 ## Returns the suffix used to reference the left value of a sided modifier.

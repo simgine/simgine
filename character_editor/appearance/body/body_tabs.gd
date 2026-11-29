@@ -7,18 +7,10 @@ signal modifier_changed(key: StringName, value: float)
 func populate(visual: CharacterVisual) -> void:
 	var current_category: ModifierCategory = null
 	var list: ModifierList
-	var modifiers := BodyModifier.load_from(visual.get_modifiers_dir())
-	var params := visual.resolve_modifier_params(modifiers)
-	for modifier_name in modifiers:
-		var modifier := modifiers[modifier_name]
-		Log.warn(
-			"BodyModifier '%s' is not supported by the visual, skipping",
-			modifier.resource_path,
-		)
 
 	var left_suffix := visual.get_left_modifier_suffix()
 	var right_suffix := visual.get_right_modifier_suffix()
-	for param in params:
+	for param in visual.get_modifier_params():
 		# Backends emit modifiers grouped by category,
 		# so a new tab starts when the category changes.
 		if param.modifier.category != current_category:

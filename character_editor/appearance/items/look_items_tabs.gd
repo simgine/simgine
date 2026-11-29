@@ -2,7 +2,7 @@ class_name LookItemsTabs
 extends TabContainer
 ## An appearance tab set that groups [LookItem]s into subtabs by slot.
 
-signal item_applied(item: LookItem, swatch: LookSwatch)
+signal item_selected(item: LookItem, swatch: LookSwatch)
 signal item_deselected(item: LookItem)
 signal thumbnail_requested(item: LookItem, swatch: LookSwatch, texture: ImageTexture)
 
@@ -35,7 +35,7 @@ func _create_item_list(slot: LookSlot) -> LookItemList:
 	var list: LookItemList = LOOK_ITEM_LIST.instantiate()
 	list.name = slot.name
 
-	list.look_item_applied.connect(item_applied.emit)
+	list.look_item_selected.connect(item_selected.emit)
 	list.look_item_deselected.connect(item_deselected.emit)
 	list.thumbnail_requested.connect(thumbnail_requested.emit)
 

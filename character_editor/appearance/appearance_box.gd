@@ -5,7 +5,7 @@ extends VBoxContainer
 ## them in sync with the member's appearance.
 
 signal modifier_changed(key: StringName, value: float)
-signal item_applied(item: LookItem, swatch: LookSwatch)
+signal item_selected(item: LookItem, swatch: LookSwatch)
 signal item_deselected(item: LookItem)
 
 var _current_tabs: AppearanceTabs
@@ -54,9 +54,9 @@ func _create_tabs(metadata: CharacterVisual.Metadata) -> AppearanceTabs:
 	tabs.thumbnail_renderer.load_scene(metadata.thumbnail_scene_path)
 
 	tabs.body_tabs.modifier_changed.connect(modifier_changed.emit)
-	tabs.features_tabs.item_applied.connect(item_applied.emit)
+	tabs.features_tabs.item_selected.connect(item_selected.emit)
 	tabs.features_tabs.item_deselected.connect(item_deselected.emit)
-	tabs.wardrobe_tabs.item_applied.connect(item_applied.emit)
+	tabs.wardrobe_tabs.item_selected.connect(item_selected.emit)
 	tabs.wardrobe_tabs.item_deselected.connect(item_deselected.emit)
 
 	return tabs

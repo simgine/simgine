@@ -218,5 +218,5 @@ light_energy = 0.35
 [connection signal="gender_changed" from="UI/Content/ProfileBox" to="EditorFamily" method="_set_gender"]
 [connection signal="animation_style_changed" from="UI/Content/ProfileBox" to="EditorFamily" method="_set_animation_style"]
 [connection signal="modifier_changed" from="UI/Content/AppearanceBox" to="EditorFamily" method="_set_modifier"]
-[connection signal="item_applied" from="UI/Content/AppearanceBox" to="EditorFamily" method="_apply_item"]
+[connection signal="item_selected" from="UI/Content/AppearanceBox" to="EditorFamily" method="_apply_item"]
 [connection signal="item_deselected" from="UI/Content/AppearanceBox" to="EditorFamily" method="_remove_item"]

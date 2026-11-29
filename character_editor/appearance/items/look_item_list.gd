@@ -1,7 +1,8 @@
 class_name LookItemList
 extends ItemList
 
-signal look_item_applied(item: LookItem, swatch: LookSwatch)
+## Emitted when the selected item or its swatch changes.
+signal look_item_selected(item: LookItem, swatch: LookSwatch)
 signal look_item_deselected(item: LookItem)
 signal thumbnail_requested(item: LookItem, swatch: LookSwatch, texture: ImageTexture)
 
@@ -94,7 +95,7 @@ func _on_gui_input(event: InputEvent) -> void:
 func _on_multi_selected(index: int, selected: bool) -> void:
 	var item := _items[index]
 	if selected:
-		look_item_applied.emit(item, _item_swatches.get(item))
+		look_item_selected.emit(item, _item_swatches.get(item))
 	elif item.slot.permanent:
 		# Undo the deselection.
 		select(index)
@@ -201,7 +202,7 @@ func _apply_popup_swatch(swatch: LookSwatch) -> void:
 		return
 
 	select_item(_hovered_item, swatch)
-	look_item_applied.emit(_hovered_item, swatch)
+	look_item_selected.emit(_hovered_item, swatch)
 
 
 func _get_or_request_thumbnail(item: LookItem, swatch: LookSwatch = null) -> ImageTexture:

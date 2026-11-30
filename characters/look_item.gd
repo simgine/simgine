@@ -19,10 +19,16 @@ const _SWATCHES_DIR := "swatches"
 ## Author of the asset.
 @export var author: String
 
-## Descriptors such as `casual`, `curly`, `male`, or `female`.
+## Descriptors such as `denim`, `curly`, `male`, or `female`.
 ##
 ## Unisex items omit both gender tags.
+## Shouldn't duplicate information from [member outfit_categories].
 @export var tags: PackedStringArray
+
+## Outfit categories in which the item is shown by default.
+##
+## An empty list means the item is displayed for all categories.
+@export var outfit_categories: Array[OutfitCategory]
 
 ## Occupied slot.
 ##

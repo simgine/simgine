@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="LookItem" format=3 uid="uid://dq2s1bqahlkja"]
 
 [ext_resource type="Script" uid="uid://bc4jama1ho3n0" path="res://characters/look_item.gd" id="1_flats_ballet_bow"]
-[ext_resource type="Resource" path="res://characters/look_slots/shoes.tres" id="2_shoes"]
+[ext_resource type="Resource" uid="uid://du1yeyj0ncall" path="res://characters/look_slots/shoes.tres" id="2_shoes"]
+[ext_resource type="Script" uid="uid://cur02sbwq0xrt" path="res://characters/outfit_categories/outfit_category.gd" id="3_outfit_category"]
+[ext_resource type="Resource" uid="uid://bhnv5c2le3d7n" path="res://characters/outfit_categories/everyday.tres" id="4_category"]
+[ext_resource type="Resource" uid="uid://bbtrtskmeagiy" path="res://characters/outfit_categories/formal.tres" id="5_category"]
 
 [resource]
 script = ExtResource("1_flats_ballet_bow")
@@ -9,6 +12,7 @@ name = "Flats Ballet Bow"
 license = "CC0"
 author = "MRT"
 tags = PackedStringArray("female", "shoes", "ballet-flats", "bow")
+outfit_categories = Array[ExtResource("3_outfit_category")]([ExtResource("4_category"), ExtResource("5_category")])
 slot = ExtResource("2_shoes")
 asset_path = "uid://cdxyglidhs06k"
 metadata/_custom_type_script = "uid://bc4jama1ho3n0"

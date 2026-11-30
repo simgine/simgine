@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="LookItem" format=3 uid="uid://dgy3p6dbmce0r"]
 
 [ext_resource type="Script" uid="uid://bc4jama1ho3n0" path="res://characters/look_item.gd" id="1_turtleneck_halter"]
-[ext_resource type="Resource" path="res://characters/look_slots/top.tres" id="2_top"]
+[ext_resource type="Resource" uid="uid://c78t0h4wdrht1" path="res://characters/look_slots/top.tres" id="2_top"]
+[ext_resource type="Script" uid="uid://cur02sbwq0xrt" path="res://characters/outfit_categories/outfit_category.gd" id="3_outfit_category"]
+[ext_resource type="Resource" uid="uid://bhnv5c2le3d7n" path="res://characters/outfit_categories/everyday.tres" id="4_category"]
 
 [resource]
 script = ExtResource("1_turtleneck_halter")
@@ -9,6 +11,7 @@ name = "Turtleneck Halter"
 license = "CC0"
 author = "MRT"
 tags = PackedStringArray("female", "top", "halter", "sleeveless", "turtleneck")
+outfit_categories = Array[ExtResource("3_outfit_category")]([ExtResource("4_category")])
 slot = ExtResource("2_top")
 asset_path = "uid://w5hi35lua0u8"
 metadata/_custom_type_script = "uid://bc4jama1ho3n0"

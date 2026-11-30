@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="OutfitCategory" format=3 uid="uid://bhnv5c2le3d7n"]
+
+[ext_resource type="Script" uid="uid://cur02sbwq0xrt" path="res://characters/outfit_categories/outfit_category.gd" id="1_ts4jq"]
+
+[resource]
+script = ExtResource("1_ts4jq")
+name = "Everyday"

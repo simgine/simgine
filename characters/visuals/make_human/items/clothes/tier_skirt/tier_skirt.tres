@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="LookItem" format=3 uid="uid://dfw3q1scl2ut6"]
 
 [ext_resource type="Script" uid="uid://bc4jama1ho3n0" path="res://characters/look_item.gd" id="1_tier_skirt"]
-[ext_resource type="Resource" path="res://characters/look_slots/bottom.tres" id="2_bottom"]
+[ext_resource type="Resource" uid="uid://dsbffgfa8xul" path="res://characters/look_slots/bottom.tres" id="2_bottom"]
+[ext_resource type="Script" uid="uid://cur02sbwq0xrt" path="res://characters/outfit_categories/outfit_category.gd" id="3_outfit_category"]
+[ext_resource type="Resource" uid="uid://bhnv5c2le3d7n" path="res://characters/outfit_categories/everyday.tres" id="4_category"]
 
 [resource]
 script = ExtResource("1_tier_skirt")
@@ -9,6 +11,7 @@ name = "Tier Skirt"
 license = "CC0"
 author = "MRT"
 tags = PackedStringArray("female", "skirt", "midi", "tiered")
+outfit_categories = Array[ExtResource("3_outfit_category")]([ExtResource("4_category")])
 slot = ExtResource("2_bottom")
 asset_path = "uid://8th63bsv226m"
 metadata/_custom_type_script = "uid://bc4jama1ho3n0"

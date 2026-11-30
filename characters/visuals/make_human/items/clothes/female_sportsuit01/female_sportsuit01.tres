@@ -2,13 +2,16 @@
 
 [ext_resource type="Script" uid="uid://bc4jama1ho3n0" path="res://characters/look_item.gd" id="1_g4mwg"]
 [ext_resource type="Resource" uid="uid://bw2x5pmx8j7e8" path="res://characters/look_slots/full_body.tres" id="2_675d6"]
+[ext_resource type="Script" uid="uid://cur02sbwq0xrt" path="res://characters/outfit_categories/outfit_category.gd" id="3_outfit_category"]
+[ext_resource type="Resource" uid="uid://d0rlk01yu2xnq" path="res://characters/outfit_categories/athletic.tres" id="4_category"]
 
 [resource]
 script = ExtResource("1_g4mwg")
 name = "Female Sportsuit 01"
 license = "CC0"
 author = "Data Collection AB, Joel Palmius, Jonas Hauquier"
-tags = PackedStringArray("female", "sportswear", "crop-top", "leggings")
+tags = PackedStringArray("female", "crop-top", "leggings")
+outfit_categories = Array[ExtResource("3_outfit_category")]([ExtResource("4_category")])
 slot = ExtResource("2_675d6")
 asset_path = "uid://oex0vpiwtjf3"
 metadata/_custom_type_script = "uid://bc4jama1ho3n0"

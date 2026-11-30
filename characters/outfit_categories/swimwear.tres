@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="OutfitCategory" format=3 uid="uid://c0oyxckifvsrw"]
+
+[ext_resource type="Script" uid="uid://cur02sbwq0xrt" path="res://characters/outfit_categories/outfit_category.gd" id="1_37q0x"]
+
+[resource]
+script = ExtResource("1_37q0x")
+name = "Swimwear"

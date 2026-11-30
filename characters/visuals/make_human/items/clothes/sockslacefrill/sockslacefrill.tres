@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="LookItem" format=3 uid="uid://cvckl8jco3uiu"]
 
 [ext_resource type="Script" uid="uid://bc4jama1ho3n0" path="res://characters/look_item.gd" id="1_sockslacefrill"]
-[ext_resource type="Resource" path="res://characters/look_slots/socks.tres" id="2_socks"]
+[ext_resource type="Resource" uid="uid://c4ejrqjq35hq7" path="res://characters/look_slots/socks.tres" id="2_socks"]
+[ext_resource type="Script" uid="uid://cur02sbwq0xrt" path="res://characters/outfit_categories/outfit_category.gd" id="3_outfit_category"]
+[ext_resource type="Resource" uid="uid://bhnv5c2le3d7n" path="res://characters/outfit_categories/everyday.tres" id="4_category"]
+[ext_resource type="Resource" uid="uid://bbtrtskmeagiy" path="res://characters/outfit_categories/formal.tres" id="5_category"]
 
 [resource]
 script = ExtResource("1_sockslacefrill")
@@ -9,6 +12,7 @@ name = "Socks Lace Frill"
 license = "CC0"
 author = "MRT"
 tags = PackedStringArray("female", "socks", "ankle-socks", "lace", "ruffle")
+outfit_categories = Array[ExtResource("3_outfit_category")]([ExtResource("4_category"), ExtResource("5_category")])
 slot = ExtResource("2_socks")
 asset_path = "uid://de0ybeu15vatb"
 metadata/_custom_type_script = "uid://bc4jama1ho3n0"

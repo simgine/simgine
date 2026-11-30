@@ -80,31 +80,14 @@ func get_item_mesh(item: LookItem) -> MeshInstance3D:
 	return attachment.instance if attachment else null
 
 
-func load_metadata() -> Metadata:
-	var metadata := Metadata.new()
-	metadata.items = LookItem.load_from("res://characters/visuals/make_human/items/")
-	metadata.modifiers = _load_modifier_params()
-	metadata.left_modifier_suffix = "/left"
-	metadata.right_modifier_suffix = "/right"
-	metadata.thumbnail_scene_path = "res://characters/visuals/make_human/make_human_thumbnail_scene.tscn"
-	return metadata
-
-
-func get_pose_dir() -> String:
-	return "res://characters/visuals/make_human/data/poses/"
-
-
-func get_skeleton_profile() -> StringName:
-	return "SkeletonProfileHumanoid"
-
-
-func _load_modifier_params() -> Array[BodyModifierParams]:
+func resolve_modifiers(
+	modifiers: Dictionary[StringName, BodyModifier],
+) -> Array[BodyModifierParams]:
 	var params: Array[BodyModifierParams]
 	var body := body_instance.body
 	if not body or not body.target_registry or not body.macro_registry:
 		return params
 
-	var modifiers := BodyModifier.load_from("res://characters/visuals/make_human/modifiers/")
 	for modifier_name in body.macro_registry.macrotargets:
 		_add_modifier_params(
 			params,
@@ -126,13 +109,6 @@ func _load_modifier_params() -> Array[BodyModifierParams]:
 	for section in body.target_registry.sections:
 		for category in section.categories:
 			_add_category_params(params, modifiers, category)
-
-	for modifier_key in modifiers:
-		var modifier := modifiers[modifier_key]
-		Log.warn(
-			"BodyModifier '%s' is not supported by this MakeHuman body, skipping",
-			modifier.resource_path,
-		)
 
 	return params
 

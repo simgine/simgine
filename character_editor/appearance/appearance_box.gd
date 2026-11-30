@@ -2,29 +2,29 @@ class_name AppearanceBox
 extends VBoxContainer
 ## The appearance section of the character editor.
 ##
-## Shows the [AppearanceTabs] for each [CharacterVisual] type and keeps
+## Shows the [AppearanceTabs] for each [VisualMetadata] resource and keeps
 ## them in sync with the member's appearance.
 
 signal modifier_changed(key: StringName, value: float)
 signal item_selected(item: LookItem, swatch: LookSwatch)
 signal item_deselected(item: LookItem)
 
-var metadata_cache: VisualMetadataCache
+var catalog: CharacterCatalog
 
 var _current_tabs: AppearanceTabs
 
-## Cached tab sets for different [CharacterVisual] types.
-var _visual_tabs: Dictionary[GDScript, AppearanceTabs]
+## Cached tab sets for different visual configurations.
+var _visual_tabs: Dictionary[VisualMetadata, AppearanceTabs]
 
 
 func _load_state(member: Character) -> void:
 	Log.debug("Loading appearance for '%s'", member.name)
 	var visual := member.visual
-	var key: GDScript = visual.get_script()
-	if not _visual_tabs.has(key):
-		_visual_tabs[key] = _create_tabs(metadata_cache.get_or_load(visual))
+	var tabs: AppearanceTabs = _visual_tabs.get(visual.metadata)
+	if not tabs:
+		tabs = _create_tabs(visual)
+		_visual_tabs[visual.metadata] = tabs
 
-	var tabs := _visual_tabs[key]
 	if _current_tabs != tabs:
 		if _current_tabs:
 			_current_tabs.hide()
@@ -39,7 +39,7 @@ func _deselect_item(item: LookItem) -> void:
 	_current_tabs.deselect_item(item)
 
 
-func _create_tabs(metadata: CharacterVisual.Metadata) -> AppearanceTabs:
+func _create_tabs(visual: CharacterVisual) -> AppearanceTabs:
 	const APPEARANCE_TABS := preload("res://character_editor/appearance/appearance_tabs.tscn")
 	var tabs: AppearanceTabs = APPEARANCE_TABS.instantiate()
 
@@ -47,13 +47,15 @@ func _create_tabs(metadata: CharacterVisual.Metadata) -> AppearanceTabs:
 	# since we access @onready members later.
 	add_child(tabs)
 
+	var metadata := visual.metadata
+	var catalog_entry := catalog.get_or_load(visual)
 	tabs.body_tabs.populate(
-		metadata.modifiers,
+		catalog_entry.modifiers,
 		metadata.left_modifier_suffix,
 		metadata.right_modifier_suffix,
 	)
-	tabs.features_tabs.populate(metadata.items)
-	tabs.wardrobe_tabs.populate(metadata.items)
+	tabs.features_tabs.populate(catalog_entry.items)
+	tabs.wardrobe_tabs.populate(catalog_entry.items)
 	tabs.thumbnail_renderer.load_scene(metadata.thumbnail_scene_path)
 
 	tabs.body_tabs.modifier_changed.connect(modifier_changed.emit)

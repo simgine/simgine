@@ -1,7 +1,7 @@
 class_name ThumbnailRenderer
 extends SubViewport
 ## Renders previews for [LookItem]s using the scene at
-## [member CharacterVisual.Metadata.thumbnail_scene_path].
+## [member VisualMetadata.thumbnail_scene_path].
 
 var _visual: CharacterVisual
 

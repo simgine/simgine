@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="VisualMetadata" format=3 uid="uid://c7nct1lg8abhn"]
+
+[ext_resource type="Script" uid="uid://b1wan8t0kyl1s" path="res://characters/visuals/visual_metadata.gd" id="1_sbbqi"]
+
+[resource]
+script = ExtResource("1_sbbqi")
+item_dir = "res://characters/visuals/make_human/items/"
+modifier_dir = "res://characters/visuals/make_human/modifiers/"
+pose_dir = "res://characters/visuals/make_human/data/poses/"
+skeleton_profile = &"SkeletonProfileHumanoid"
+left_modifier_suffix = &"/left"
+right_modifier_suffix = &"/right"
+thumbnail_scene_path = "res://characters/visuals/make_human/make_human_thumbnail_scene.tscn"

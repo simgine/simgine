@@ -16,6 +16,9 @@ signal body_changed
 @export var look: CharacterLook = CharacterLook.new():
 	set = _set_look
 
+## Metadata shared across all instances.
+@export var metadata: VisualMetadata
+
 ## Animation style of the character.
 var anim_style: AnimationStyle
 
@@ -81,24 +84,12 @@ func _detach_item(item: LookItem) -> void
 func get_item_mesh(_item: LookItem) -> MeshInstance3D
 
 
-## Loads appearance metadata for this visual backend.
+## Resolves supported [BodyModifier]s, removing matched entries from [param modifiers].
 ##
-## The result is not cached, use [VisualMetadataCache] for repeated lookups.
+## The result is grouped by category.
 ## The node should be ready before calling this.
 @abstract
-func load_metadata() -> Metadata
-
-
-## Returns a directory where to search for [Pose] resources.
-@abstract
-func get_pose_dir() -> String
-
-
-## Returns the visual's skeleton profile identifier, e.g. "SkeletonProfileHumanoid".
-##
-## Used to filter [AnimationClip]s by [member AnimationClip.skeleton_profile].
-@abstract
-func get_skeleton_profile() -> StringName
+func resolve_modifiers(modifiers: Dictionary[StringName, BodyModifier]) -> Array[BodyModifierParams]
 
 
 ## Returns the position of the given bone in world space.
@@ -131,22 +122,3 @@ func _apply_modifier(key: StringName, value: float) -> void
 ## The node should be ready before calling this.
 @abstract
 func set_pose(pose: Pose) -> void
-
-
-class Metadata:
-	## Available look items, grouped by slot.
-	var items: Array[LookItem]
-
-	## Supported body modifiers, grouped by category.
-	var modifiers: Array[BodyModifierParams]
-
-	## Suffix appended to a modifier's base key to address its left-side value.
-	var left_modifier_suffix: StringName
-
-	## Suffix appended to a modifier's base key to address its right-side value.
-	var right_modifier_suffix: StringName
-
-	## Path to the scene of the model used to preview [LookItem]s.
-	##
-	## Its root must be a [CharacterVisual].
-	var thumbnail_scene_path: String

@@ -7,8 +7,7 @@ extends Resource
 
 ## The skeleton profile compatible with this animation.
 ##
-## Only visuals with the same [method CharacterVisual.get_skeleton_profile]
-## can play the clip.
+## Only visuals with the same [member VisualMetadata.skeleton_profile] can play the clip.
 @export var skeleton_profile: StringName
 
 ## Requirements the request context must satisfy, e.g. "feminine".

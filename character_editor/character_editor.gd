@@ -6,8 +6,8 @@ extends Node
 
 
 func _ready() -> void:
-	var metadata_cache := VisualMetadataCache.new()
-	_appearance_box.metadata_cache = metadata_cache
+	var catalog := CharacterCatalog.new()
+	_appearance_box.catalog = catalog
 
 	var types := CharacterType.load_all()
 	if types.is_empty():

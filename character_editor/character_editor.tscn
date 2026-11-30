@@ -132,7 +132,7 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_mgv58")
 text = "Female"
 
-[node name="NonBinary" type="Button" parent="UI/Content/ProfileBox/GenderRow"]
+[node name="NonBinary" type="Button" parent="UI/Content/ProfileBox/GenderRow" unique_id=1286083724]
 unique_name_in_owner = true
 layout_mode = 2
 toggle_mode = true
@@ -145,6 +145,7 @@ folded = true
 title = "Customize"
 
 [node name="AnimationsRow" type="HBoxContainer" parent="UI/Content/ProfileBox/CustomizeBox" unique_id=812293696]
+visible = false
 layout_mode = 2
 
 [node name="Animations" type="Label" parent="UI/Content/ProfileBox/CustomizeBox/AnimationsRow" unique_id=895871392]
@@ -164,7 +165,6 @@ layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_inhhd")
 text = "Masculine"
-
 
 [node name="AppearanceBox" type="VBoxContainer" parent="UI/Content" unique_id=1872450931]
 unique_name_in_owner = true
@@ -214,10 +214,10 @@ light_energy = 0.35
 [connection signal="button_pressed" from="UI/Content/FamilyBox" to="EditorFamily" method="_set_current_member"]
 [connection signal="button_removed" from="UI/Content/FamilyBox" to="EditorFamily" method="_remove_member"]
 [connection signal="type_selected" from="UI/Content/FamilyBox/AddMember" to="EditorFamily" method="create_member"]
+[connection signal="animation_style_changed" from="UI/Content/ProfileBox" to="EditorFamily" method="_set_animation_style"]
+[connection signal="gender_changed" from="UI/Content/ProfileBox" to="EditorFamily" method="_set_gender"]
 [connection signal="text_changed" from="UI/Content/ProfileBox/NameRow/FirstName" to="EditorFamily" method="_set_first_name"]
 [connection signal="text_changed" from="UI/Content/ProfileBox/NameRow/LastName" to="EditorFamily" method="_set_last_name"]
-[connection signal="gender_changed" from="UI/Content/ProfileBox" to="EditorFamily" method="_set_gender"]
-[connection signal="animation_style_changed" from="UI/Content/ProfileBox" to="EditorFamily" method="_set_animation_style"]
-[connection signal="modifier_changed" from="UI/Content/AppearanceBox" to="EditorFamily" method="_set_modifier"]
-[connection signal="item_selected" from="UI/Content/AppearanceBox" to="EditorFamily" method="_apply_item"]
 [connection signal="item_deselected" from="UI/Content/AppearanceBox" to="EditorFamily" method="_remove_item"]
+[connection signal="item_selected" from="UI/Content/AppearanceBox" to="EditorFamily" method="_apply_item"]
+[connection signal="modifier_changed" from="UI/Content/AppearanceBox" to="EditorFamily" method="_set_modifier"]

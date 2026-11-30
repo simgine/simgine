@@ -10,6 +10,9 @@ signal current_member_changed(member: Character)
 ## Emitted when an item is removed from the current member's look.
 signal item_removed(item: LookItem)
 
+var catalog: CharacterCatalog
+var randomizer := VisualRandomizer.new()
+
 ## The character currently shown on the scene.
 ##
 ## Setting it hides the previously active character.
@@ -26,7 +29,11 @@ func create_member(character_type: CharacterType) -> void:
 		return
 
 	add_child(member)
+
+	var entry := catalog.get_or_load(member.visual)
+	randomizer.randomize_modifiers(member.visual, entry.modifiers, member.gender)
 	member.visual.set_pose(DEFAULT_POSE)
+
 	member_added.emit(member)
 
 

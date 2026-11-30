@@ -17,6 +17,11 @@ extends Resource
 ## Display category for the character editor.
 @export var category: ModifierCategory
 
+## Sampling rule.
+##
+## If null, the modifier will be ignored during randomization.
+@export var roll_rule: ModifierRollRule
+
 
 ## Loads all modifiers in the given directory recursively.
 ##

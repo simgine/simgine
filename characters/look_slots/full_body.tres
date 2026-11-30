@@ -1,9 +1,12 @@
 [gd_resource type="Resource" script_class="LookSlot" format=3 uid="uid://bw2x5pmx8j7e8"]
 
 [ext_resource type="Script" uid="uid://v4rpudpmubdt" path="res://characters/look_slots/look_slot.gd" id="1_vqm44"]
+[ext_resource type="Resource" uid="uid://c78t0h4wdrht1" path="res://characters/look_slots/top.tres" id="2_top"]
+[ext_resource type="Resource" uid="uid://dsbffgfa8xul" path="res://characters/look_slots/bottom.tres" id="3_bottom"]
 
 [resource]
 script = ExtResource("1_vqm44")
 name = "Full Body"
 thumbnail_camera = "FullBody"
+conflicts = Array[ExtResource("1_vqm44")]([ExtResource("2_top"), ExtResource("3_bottom")])
 metadata/_custom_type_script = "uid://v4rpudpmubdt"

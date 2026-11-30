@@ -34,6 +34,18 @@ func test_replace_item() -> void:
 	assert_eq(look.items, { PONYTAIL: PONYTAIL_BLACK })
 
 
+func test_replace_conflicting_items() -> void:
+	var conflicting := LookItem.new()
+	conflicting.slot = LookSlot.new()
+	conflicting.slot.conflicts.append(BRAID.slot)
+
+	var look := CharacterLook.new()
+	look.apply(conflicting)
+	look.apply(BRAID)
+
+	assert_eq(look.items, { BRAID: null })
+
+
 func test_item_validation() -> void:
 	var selection: Dictionary[LookItem, LookSwatch]
 	selection[null] = PONYTAIL_BLACK

@@ -190,6 +190,7 @@ func _show_swatch_popup() -> void:
 	for swatch in _hovered_item.swatches:
 		_swatch_popup.add_swatch(swatch, _get_or_request_thumbnail(_hovered_item, swatch))
 
+	_swatch_popup.select_swatch(_item_swatches.get(_hovered_item))
 	_swatch_popup.display(icon_rect)
 
 

@@ -27,6 +27,18 @@ func add_swatch(swatch: LookSwatch, icon: Texture2D) -> void:
 	_list.set_item_metadata(index, swatch)
 
 
+## Selects given swatch in the list.
+##
+## A null swatch represents the item's original appearance.
+func select_swatch(swatch: LookSwatch) -> void:
+	for index in _list.item_count:
+		if _list.get_item_metadata(index) == swatch:
+			_list.select(index)
+			break
+
+	Log.warn("Unable to select missing %s", swatch)
+
+
 ## Centers the popup below [param icon_rect], which is in screen coordinates.
 func display(icon_rect: Rect2) -> void:
 	var popup_size := _calculate_size(_list.item_count)

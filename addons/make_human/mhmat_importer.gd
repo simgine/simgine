@@ -201,8 +201,8 @@ func _import(
 	if roughness != INF:
 		material.roughness = roughness
 	elif shininess != INF:
-		# Approximate MakeHuman's shininess using inverse PBR roughness.
-		material.roughness = 1.0 - shininess
+		# Match MPFB2's fallback for unreliable legacy shininess values.
+		material.roughness = 0.7 if shininess > 0.92 else 1.0 - shininess
 
 	if transparent:
 		if material.alpha_antialiasing_mode == BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE:

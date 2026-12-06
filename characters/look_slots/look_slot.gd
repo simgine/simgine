@@ -11,6 +11,12 @@ extends Resource
 ## Permanent slots are always filled with an item and are excluded from look sets.
 @export var permanent: bool
 
+## Probability that the slot is filled when the look is randomized.
+##
+## Permanent slots are always filled.
+## 0.0 never fills the slot.
+@export var rand_chance: float = 1.0
+
 ## Preview camera name in the scene at [member VisualMetadata.thumbnail_scene_path].
 @export var thumbnail_camera: String
 

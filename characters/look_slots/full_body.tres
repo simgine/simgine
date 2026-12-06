@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_vqm44")
 name = "Full Body"
+rand_chance = 0.25
 thumbnail_camera = "FullBody"
 conflicts = Array[ExtResource("1_vqm44")]([ExtResource("2_top"), ExtResource("3_bottom")])
 metadata/_custom_type_script = "uid://v4rpudpmubdt"

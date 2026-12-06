@@ -5,5 +5,7 @@
 [resource]
 script = ExtResource("1_socks")
 name = "Socks"
+rand_chance = 0.5
 thumbnail_camera = "Feet"
+conflicts = Array[ExtResource("1_socks")]([])
 metadata/_custom_type_script = "uid://v4rpudpmubdt"

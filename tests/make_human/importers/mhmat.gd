@@ -62,3 +62,22 @@ func test_transparency() -> void:
 
 	var material := saver.resource as StandardMaterial3D
 	assert_eq(material.transparency, BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR)
+
+
+func test_specular_color() -> void:
+	var importer := MHMatImporter.new()
+
+	var saver := TestResourceSaver.new()
+	ResourceSaver.add_resource_format_saver(saver, true)
+
+	var error := importer._import(
+		"res://characters/visuals/make_human/items/hair/afro01/afro01.mhmat",
+		"",
+		{ },
+		[],
+		[],
+	)
+	assert_eq(error, OK)
+
+	var material := saver.resource as StandardMaterial3D
+	assert_eq(material.metallic_specular, 0.0)

@@ -53,6 +53,7 @@ func _import(
 	var base_dir := source_file.get_base_dir()
 	var material := StandardMaterial3D.new()
 	var transparent := false
+	var black_specular: bool
 	var roughness: float = INF
 	var shininess: float = INF
 	var line_index := 0
@@ -85,7 +86,12 @@ func _import(
 				material.albedo_color.g = parts[1].to_float()
 				material.albedo_color.b = parts[2].to_float()
 			"specularColor":
-				pass
+				var parts := value.split_floats(" ", false)
+				if parts.size() != 3:
+					push_error("Invalid specular color at %d: '%s'" % [line_index, value])
+					continue
+
+				black_specular = parts[0] == 0.0 and parts[1] == 0.0 and parts[2] == 0.0
 			"emissiveColor":
 				var parts := value.split(" ", false)
 				if parts.size() != 3:
@@ -196,6 +202,10 @@ func _import(
 			_:
 				push_error("Unknown tag at %d: '%s'" % [line_index, line])
 				continue
+
+	# StandardMaterial3D has no RGB specular tint, but can honor an explicit black.
+	if black_specular:
+		material.metallic_specular = 0.0
 
 	# Explicit PBR roughness takes precedence over the shininess approximation.
 	if roughness != INF:

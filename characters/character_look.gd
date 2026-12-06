@@ -74,6 +74,13 @@ func remove(item: LookItem) -> void:
 	item_removed.emit(item)
 
 
+## Removes the item attached to the given slot, if any.
+func clear_slot(slot: LookSlot) -> void:
+	var item := get_item(slot)
+	if item:
+		remove(item)
+
+
 ## Returns the selected swatch, or null if the item is not attached or uses its default appearance.
 func get_swatch(item: LookItem) -> LookSwatch:
 	return items.get(item)

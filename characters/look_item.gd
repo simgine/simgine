@@ -66,6 +66,18 @@ func conflicts_with(other: LookItem) -> bool:
 	return slot.conflicts_with(other.slot)
 
 
+## Returns whether the item suits a character of the given gender.
+##
+## Unisex items suit anyone, and a non-binary character suits any item.
+func matches_gender(character_gender: Character.Gender) -> bool:
+	if gender == Gender.UNISEX or character_gender == Character.Gender.NON_BINARY:
+		return true
+
+	if character_gender == Character.Gender.FEMALE:
+		return gender == Gender.FEMALE
+	return gender == Gender.MALE
+
+
 ## Loads all items in the given directory recursively.
 ##
 ## [constant _SWATCHES_DIR] will be ignored. Slots and the items within each

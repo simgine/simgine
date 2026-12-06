@@ -25,3 +25,58 @@ func randomize_modifiers(
 			visual.set_modifier(modifier.key + metadata.right_modifier_suffix, value)
 		else:
 			visual.set_modifier(modifier.key, value)
+
+
+## Randomizes [param look].
+##
+## The [param items] values must be typed arrays of [LookItem].
+func randomize_items(
+	look: CharacterLook,
+	items: Dictionary[LookSlot, Array],
+	gender: Character.Gender,
+) -> void:
+	var wardrobe_slots: Array[LookSlot]
+	for slot in items:
+		if slot.permanent:
+			_fill(look, _eligible(items[slot], gender))
+		else:
+			wardrobe_slots.append(slot)
+
+	# Highest chance first, so a rarer slot overrides the common ones it conflicts with.
+	wardrobe_slots.sort_custom(
+		func(a: LookSlot, b: LookSlot) -> bool:
+			return a.rand_chance > b.rand_chance,
+	)
+
+	for slot in wardrobe_slots:
+		if rng.randf() >= slot.rand_chance:
+			look.clear_slot(slot)
+			continue
+
+		var candidates := _eligible(items[slot], gender)
+		if candidates.is_empty():
+			look.clear_slot(slot)
+		else:
+			_fill(look, candidates)
+
+
+## Returns the items from [param items] matching [param gender].
+static func _eligible(items: Array[LookItem], gender: Character.Gender) -> Array[LookItem]:
+	var candidates: Array[LookItem]
+	for item in items:
+		if item.matches_gender(gender):
+			candidates.append(item)
+	return candidates
+
+
+## Picks a candidate and one of its swatches at random and applies them.
+func _fill(look: CharacterLook, candidates: Array[LookItem]) -> void:
+	if candidates.is_empty():
+		return
+
+	var item := candidates[rng.randi_range(0, candidates.size() - 1)]
+	var swatch: LookSwatch = null
+	if not item.swatches.is_empty():
+		swatch = item.swatches[rng.randi_range(0, item.swatches.size() - 1)]
+
+	look.apply(item, swatch)

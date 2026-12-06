@@ -7,6 +7,12 @@ extends Resource
 ## Holds only metadata and a path to the visual asset, so actual assets are
 ## loaded on instantiation.
 
+enum Gender {
+	UNISEX,
+	FEMALE,
+	MALE,
+}
+
 ## Directory with where to search for swatches.
 const _SWATCHES_DIR := "swatches"
 
@@ -19,10 +25,12 @@ const _SWATCHES_DIR := "swatches"
 ## Author of the asset.
 @export var author: String
 
-## Descriptors such as `denim`, `curly`, `male`, or `female`.
+## The gender this item is intended for.
+@export var gender: Gender
+
+## Descriptors such as `denim` or `curly`.
 ##
-## Unisex items omit both gender tags.
-## Shouldn't duplicate information from [member outfit_categories].
+## Shouldn't duplicate information from [member gender] or [member outfit_categories].
 @export var tags: PackedStringArray
 
 ## Outfit categories in which the item is shown by default.

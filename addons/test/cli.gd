@@ -214,9 +214,8 @@ static func print_usage() -> void:
 
 Usage: godot --headless --script addons/test/cli.gd -- [OPTIONS] [FILTER]
 
-Assets are imported once before tests run unless --no-import is set. Editor
-workers share project files and caches; avoid changing project files or
-triggering imports during a run.
+Assets are imported once before tests run unless --no-import is set.
+Avoid triggering imports during a test run.
 
 Options:
   --list                 List all test suites and their tests
@@ -231,6 +230,6 @@ Options:
   --help                 Print help
 
 Arguments:
-	[FILTER]             Only run tests with this string in their names,
+    [FILTER]             Only run tests with this string in their names,
                          or with exactly this name when --exact is set"""
 	)

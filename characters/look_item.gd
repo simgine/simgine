@@ -68,13 +68,13 @@ func conflicts_with(other: LookItem) -> bool:
 
 ## Loads all items in the given directory recursively.
 ##
-## [constant _SWATCHES_DIR] will be ignored.
-## The result is sorted by slot, then item name.
-static func load_from(dir: String) -> Array[LookItem]:
+## [constant _SWATCHES_DIR] will be ignored. Slots and the items within each
+## slot are sorted by name.
+static func load_from(dir: String) -> Dictionary[LookSlot, Array]:
 	var items: Array[LookItem]
 	_load_recursively(dir, items)
 	items.sort_custom(_sort_by_slot_and_name)
-	return items
+	return _group_by_slot(items)
 
 
 func _get_swatches() -> Array[LookSwatch]:
@@ -115,6 +115,13 @@ static func _sort_by_slot_and_name(a: LookItem, b: LookItem) -> bool:
 		return a.slot.name.naturalnocasecmp_to(b.slot.name) < 0
 
 	return a.name.naturalnocasecmp_to(b.name) < 0
+
+
+static func _group_by_slot(items: Array[LookItem]) -> Dictionary[LookSlot, Array]:
+	var slot_items: Dictionary[LookSlot, Array]
+	for item in items:
+		slot_items.get_or_add(item.slot, [] as Array[LookItem]).append(item)
+	return slot_items
 
 
 func _to_string() -> String:

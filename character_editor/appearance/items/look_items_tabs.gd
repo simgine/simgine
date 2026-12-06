@@ -12,20 +12,14 @@ signal thumbnail_requested(item: LookItem, swatch: LookSwatch, texture: ImageTex
 var _lists: Dictionary[LookSlot, LookItemList]
 
 
-func populate(items: Array[LookItem]) -> void:
-	var current_slot: LookSlot = null
-	var list: LookItemList
-	for item in items:
-		if item.slot.permanent != permanent:
+func populate(items: Dictionary[LookSlot, Array]) -> void:
+	for slot in items:
+		if slot.permanent != permanent:
 			continue
 
-		# LookItem.load_from sorts items by slot,
-		# so a new tab starts when the slot changes.
-		if item.slot != current_slot:
-			current_slot = item.slot
-			list = _create_item_list(current_slot)
-
-		list.add_look_item(item)
+		var list := _create_item_list(slot)
+		for item: LookItem in items[slot]:
+			list.add_look_item(item)
 
 	Log.debug("Created %d look slot tabs", get_tab_count())
 

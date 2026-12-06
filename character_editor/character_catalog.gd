@@ -31,8 +31,8 @@ func get_or_load(visual: CharacterVisual) -> Entry:
 
 
 class Entry:
-	## Available look items, grouped by slot.
-	var items: Array[LookItem]
+	## Available look items.
+	var items: Dictionary[LookSlot, Array]
 
 	## Supported body modifiers, grouped by category.
 	var modifiers: Array[BodyModifierParams]

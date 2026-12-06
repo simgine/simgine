@@ -89,7 +89,7 @@ func test_swatch_changes() -> void:
 	assert_eq(changes, [PONYTAIL_BLACK], "applying the same swatch is a no-op")
 
 	look.apply(PONYTAIL, null)
-	assert_eq(look.get_swatch(PONYTAIL), null)
+	assert(not look.get_swatch(PONYTAIL))
 	assert_eq(changes, [PONYTAIL_BLACK, null])
 
 

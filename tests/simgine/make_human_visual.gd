@@ -30,7 +30,7 @@ func test_proxy_swatch() -> void:
 
 	visual.look.apply(PONYTAIL, PONYTAIL_BLACK)
 	assert_eq(hair.get_active_material(0), swatch_material)
-	assert_eq(visual.body_instance.material_override, null)
+	assert(not visual.body_instance.material_override)
 
 	visual.look.apply(PONYTAIL, null)
 	assert_eq(hair.get_active_material(0), original)
@@ -53,7 +53,7 @@ func test_look_replacement() -> void:
 	look2.apply(PONYTAIL)
 	visual.look = look2
 	assert_eq(visual.get_item_mesh(PONYTAIL), hair)
-	assert_eq(hair.material_override, null)
+	assert(not hair.material_override)
 
 	look2.apply(PONYTAIL, PONYTAIL_BLACK)
 	assert_eq(hair.material_override, swatch_material)
@@ -78,7 +78,7 @@ func test_body_material_swatch() -> void:
 
 	var swatch_material := load(swatch.asset_path) as Material
 	assert_eq(visual.body_instance.material_override, swatch_material)
-	assert_eq(visual.get_item_mesh(skin), null)
+	assert(not visual.get_item_mesh(skin))
 
 	visual.look.apply(skin, null)
 	assert_eq(visual.body_instance.material_override, load(skin.asset_path) as Material)
@@ -87,7 +87,7 @@ func test_body_material_swatch() -> void:
 	assert_eq(visual.body_instance.material_override, swatch_material)
 
 	visual.look.remove(skin)
-	assert_eq(visual.body_instance.material_override, null)
+	assert(not visual.body_instance.material_override)
 
 
 func test_body_material_slot() -> void:

@@ -52,11 +52,11 @@ func _randomize_items(
 	# Highest chance first, so a rarer slot overrides the common ones it conflicts with.
 	wardrobe_slots.sort_custom(
 		func(a: LookSlot, b: LookSlot) -> bool:
-			return a.rand_chance > b.rand_chance,
+			return a.get_rand_chance(gender) > b.get_rand_chance(gender),
 	)
 
 	for slot in wardrobe_slots:
-		if rng.randf() >= slot.rand_chance:
+		if rng.randf() >= slot.get_rand_chance(gender):
 			look.clear_slot(slot)
 			continue
 

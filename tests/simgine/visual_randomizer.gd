@@ -62,7 +62,7 @@ func test_gender_filtering() -> void:
 
 func test_clear_unrefilled_slots() -> void:
 	var hat_slot := LookSlot.new()
-	hat_slot.rand_chance = 0.0 # Set the chance to zero to force the miss.
+	hat_slot.rand_chance = { LookSlot.GenderMatch.ANY: 0.0 } # Set the chance to zero to force the miss.
 
 	var hat := LookItem.new()
 	hat.slot = hat_slot
@@ -79,7 +79,7 @@ func test_clear_unrefilled_slots() -> void:
 func test_permanent_slots() -> void:
 	var skin_slot := LookSlot.new()
 	skin_slot.permanent = true
-	skin_slot.rand_chance = 0.0 # Force a miss to verify the chance is ignored.
+	skin_slot.rand_chance = { LookSlot.GenderMatch.ANY: 0.0 } # Force a miss to verify the chance is ignored.
 
 	var skin := LookItem.new()
 	skin.slot = skin_slot
@@ -90,6 +90,33 @@ func test_permanent_slots() -> void:
 	var character := _create_human(Character.Gender.MALE)
 	randomizer.randomize(character)
 	assert_eq(character.visual.look.get_item(skin_slot), skin)
+
+
+func test_gender_based_chance() -> void:
+	var slot := LookSlot.new()
+	slot.rand_chance = {
+		LookSlot.GenderMatch.FEMALE: 1.0,
+		LookSlot.GenderMatch.MALE: 0.0,
+		LookSlot.GenderMatch.ANY: 1.0,
+	}
+
+	var item := LookItem.new()
+	item.slot = slot
+
+	var randomizer := VisualRandomizer.new()
+	randomizer.catalog = TestCatalog.from_items([item])
+
+	var female := _create_human(Character.Gender.FEMALE)
+	randomizer.randomize(female)
+	assert_eq(female.visual.look.get_item(slot), item)
+
+	var male := _create_human(Character.Gender.MALE)
+	randomizer.randomize(male)
+	assert(not male.visual.look.get_item(slot))
+
+	var non_binary := _create_human(Character.Gender.NON_BINARY)
+	randomizer.randomize(non_binary)
+	assert_eq(non_binary.visual.look.get_item(slot), item)
 
 
 func test_swatch_randomization() -> void:

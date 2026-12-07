@@ -5,7 +5,9 @@
 [resource]
 script = ExtResource("1_slot")
 name = "Hat"
-rand_chance = 0.1
+rand_chance = Dictionary[int, float]({
+2: 0.1
+})
 thumbnail_camera = "Head"
 conflicts = Array[ExtResource("1_slot")]([])
 metadata/_custom_type_script = "uid://v4rpudpmubdt"

@@ -3,6 +3,14 @@ class_name LookSlot
 extends Resource
 ## A slot for [LookItem].
 
+## Selects which characters a fill chance applies to.
+enum GenderMatch {
+	FEMALE,
+	MALE,
+	## Applies when the character has no matching gender-specific chance.
+	ANY,
+}
+
 ## Display name.
 @export var name: String
 
@@ -15,12 +23,24 @@ extends Resource
 ##
 ## Permanent slots are always filled.
 ## 0.0 never fills the slot.
-@export var rand_chance: float = 1.0
+## Empty dictionary defaults to 1.0.
+@export var rand_chance: Dictionary[GenderMatch, float]
 
 ## Preview camera name in the scene at [member VisualMetadata.thumbnail_scene_path].
 @export var thumbnail_camera: String
 
 @export var conflicts: Array[LookSlot] = _create_empty_conflicts()
+
+
+## Returns the fill chance for a character of [param gender].
+func get_rand_chance(gender: Character.Gender) -> float:
+	match gender:
+		Character.Gender.FEMALE when rand_chance.has(GenderMatch.FEMALE):
+			return rand_chance[GenderMatch.FEMALE]
+		Character.Gender.MALE when rand_chance.has(GenderMatch.MALE):
+			return rand_chance[GenderMatch.MALE]
+		_:
+			return rand_chance.get(GenderMatch.ANY, 1.0)
 
 
 # Works around a Godot bug: using `= []` makes this script keep a default array

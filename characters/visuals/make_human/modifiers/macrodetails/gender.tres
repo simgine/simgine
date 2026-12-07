@@ -7,8 +7,8 @@
 [sub_resource type="Resource" id="Resource_rule"]
 script = ExtResource("3_rule")
 ranges = Dictionary[int, Vector2]({
-0: Vector2(0, 0.5),
-1: Vector2(0.5, 1),
+0: Vector2(0, 0.4),
+1: Vector2(0.6, 1),
 2: Vector2(0, 1)
 })
 

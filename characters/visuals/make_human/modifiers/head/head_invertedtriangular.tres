@@ -2,10 +2,19 @@
 
 [ext_resource type="Resource" uid="uid://c527xmns51q2k" path="res://characters/modifier_categories/head.tres" id="1_category"]
 [ext_resource type="Script" uid="uid://dycl2kaao42bx" path="res://characters/body_modifier.gd" id="2_modifier"]
+[ext_resource type="Script" uid="uid://b3fs31vqju4sf" path="res://characters/modifier_roll_rule.gd" id="3_rule"]
+
+[sub_resource type="Resource" id="Resource_rule"]
+script = ExtResource("3_rule")
+distribution = 1
+ranges = Dictionary[int, Vector2]({
+2: Vector2(0, 0.15)
+})
 
 [resource]
 script = ExtResource("2_modifier")
 key = &"head-invertedtriangular"
 name = "Head Inverted Triangular"
 category = ExtResource("1_category")
+roll_rule = SubResource("Resource_rule")
 metadata/_custom_type_script = "uid://dycl2kaao42bx"

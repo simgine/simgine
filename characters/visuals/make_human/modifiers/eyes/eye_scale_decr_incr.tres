@@ -8,7 +8,7 @@
 script = ExtResource("3_rule")
 distribution = 1
 ranges = Dictionary[int, Vector2]({
-2: Vector2(-0.15, 0.15)
+2: Vector2(-0.2, 0.2)
 })
 
 [resource]

@@ -8,7 +8,7 @@ extends Node
 func _ready() -> void:
 	var catalog := CharacterCatalog.new()
 	_appearance_box.catalog = catalog
-	_family.catalog = catalog
+	_family.randomizer.catalog = catalog
 
 	var types := CharacterType.load_all()
 	if types.is_empty():

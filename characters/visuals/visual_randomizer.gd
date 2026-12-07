@@ -3,15 +3,22 @@ extends RefCounted
 ## Randomizes [CharacterVisual].
 
 var rng := RandomNumberGenerator.new()
+var catalog: CharacterCatalog
+
+
+func randomize(character: Character) -> void:
+	var entry := catalog.get_or_load(character.visual)
+	_randomize_modifiers(character.visual, character.gender, entry.modifiers)
+	_randomize_items(character.visual.look, character.gender, entry.items)
 
 
 ## Randomizes modifiers with [ModifierRollRule].
 ##
 ## The visual must be ready.
-func randomize_modifiers(
+func _randomize_modifiers(
 	visual: CharacterVisual,
-	modifier_params: Array[BodyModifierParams],
 	gender: Character.Gender,
+	modifier_params: Array[BodyModifierParams],
 ) -> void:
 	var metadata := visual.metadata
 	for params in modifier_params:
@@ -30,10 +37,10 @@ func randomize_modifiers(
 ## Randomizes [param look].
 ##
 ## The [param items] values must be typed arrays of [LookItem].
-func randomize_items(
+func _randomize_items(
 	look: CharacterLook,
-	items: Dictionary[LookSlot, Array],
 	gender: Character.Gender,
+	items: Dictionary[LookSlot, Array],
 ) -> void:
 	var wardrobe_slots: Array[LookSlot]
 	for slot in items:

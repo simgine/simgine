@@ -178,12 +178,41 @@ grow_horizontal = 0
 grow_vertical = 2
 script = ExtResource("7_appearance_box")
 
-[node name="Title" type="Label" parent="UI/Content/AppearanceBox" unique_id=1394820157]
+[node name="Toolbar" type="PanelContainer" parent="UI" unique_id=1768363815]
 layout_mode = 2
-text = "Appearance"
+size_flags_horizontal = 4
+size_flags_vertical = 0
 
-[node name="Separator" type="HSeparator" parent="UI/Content/AppearanceBox" unique_id=1728304965]
+[node name="Margin" type="MarginContainer" parent="UI/Toolbar" unique_id=252350112]
 layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Buttons" type="HBoxContainer" parent="UI/Toolbar/Margin" unique_id=576386901]
+layout_mode = 2
+
+[node name="Undo" type="Button" parent="UI/Toolbar/Margin/Buttons" unique_id=612148870]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+tooltip_text = "Undo"
+theme_override_font_sizes/font_size = 22
+text = "↶"
+
+[node name="Redo" type="Button" parent="UI/Toolbar/Margin/Buttons" unique_id=749412056]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+tooltip_text = "Redo"
+theme_override_font_sizes/font_size = 22
+text = "↷"
+
+[node name="Randomize" type="Button" parent="UI/Toolbar/Margin/Buttons" unique_id=883027164]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+tooltip_text = "Randomize"
+theme_override_font_sizes/font_size = 22
+text = "⚄"
 
 [node name="Studio" type="CSGPolygon3D" parent="." unique_id=103527904]
 cast_shadow = 0
@@ -211,6 +240,7 @@ light_energy = 0.35
 [connection signal="current_member_changed" from="EditorFamily" to="UI/Content/AppearanceBox" method="_load_state"]
 [connection signal="item_removed" from="EditorFamily" to="UI/Content/AppearanceBox" method="_deselect_item"]
 [connection signal="member_added" from="EditorFamily" to="UI/Content/FamilyBox" method="_create_button"]
+[connection signal="randomized" from="EditorFamily" to="UI/Content/AppearanceBox" method="_load_state"]
 [connection signal="button_pressed" from="UI/Content/FamilyBox" to="EditorFamily" method="_set_current_member"]
 [connection signal="button_removed" from="UI/Content/FamilyBox" to="EditorFamily" method="_remove_member"]
 [connection signal="type_selected" from="UI/Content/FamilyBox/AddMember" to="EditorFamily" method="create_member"]
@@ -221,3 +251,4 @@ light_energy = 0.35
 [connection signal="item_deselected" from="UI/Content/AppearanceBox" to="EditorFamily" method="_remove_item"]
 [connection signal="item_selected" from="UI/Content/AppearanceBox" to="EditorFamily" method="_apply_item"]
 [connection signal="modifier_changed" from="UI/Content/AppearanceBox" to="EditorFamily" method="_set_modifier"]
+[connection signal="pressed" from="UI/Toolbar/Margin/Buttons/Randomize" to="EditorFamily" method="randomize"]

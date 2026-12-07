@@ -10,6 +10,9 @@ signal current_member_changed(member: Character)
 ## Emitted when an item is removed from the current member's look.
 signal item_removed(item: LookItem)
 
+## Emitted when the member items and modifiers are randomized.
+signal randomized(member: Character)
+
 var randomizer := VisualRandomizer.new()
 
 ## The character currently shown on the scene.
@@ -33,6 +36,16 @@ func create_member(character_type: CharacterType) -> void:
 	member.visual.set_pose(DEFAULT_POSE)
 
 	member_added.emit(member)
+
+
+func randomize() -> void:
+	if not _current_member:
+		return
+
+	set_block_signals(true) # Don't emit item_removed.
+	randomizer.randomize(_current_member)
+	set_block_signals(false)
+	randomized.emit(_current_member)
 
 
 func _remove_member(index: int) -> void:

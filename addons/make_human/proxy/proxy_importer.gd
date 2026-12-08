@@ -66,6 +66,7 @@ func _import(
 	var section := Section.NONE
 	var base_dir := source_file.get_base_dir()
 	var proxy := MHProxy.new()
+	var shears: Dictionary[String, MHScale]
 	var line_index := 0
 	while not file.eof_reached():
 		line_index += 1
@@ -86,7 +87,7 @@ func _import(
 				if value != "hm08":
 					push_error("Unsupported basemesh at %d: '%s'" % [line_index, value])
 					return ERR_PARSE_ERROR
-			"name", "description", "tag", "uuid":
+			"name", "description", "tag", "uuid", "version":
 				pass
 			"obj_file":
 				var path := base_dir.path_join(value)
@@ -114,6 +115,10 @@ func _import(
 				var scale := _parse_scale(value, line_index)
 				if scale:
 					proxy.z_scale = scale
+			"shear_x", "shear_y", "shear_z", "l_shear_x", "l_shear_y", "l_shear_z", "r_shear_x", "r_shear_y", "r_shear_z":
+				var shear := _parse_shear(value, line_index)
+				if shear:
+					shears[tag] = shear
 			"z_depth", "max_pole":
 				pass
 			"vertexboneweights_file":
@@ -140,7 +145,27 @@ func _import(
 							push_error("Invalid delete vertices at %d: '%s'" % [line_index, line])
 				continue
 
+	_apply_shears(proxy, shears)
 	return ResourceSaver.save(proxy, "%s.%s" % [save_path, _get_save_extension()])
+
+
+static func _apply_shears(proxy: MHProxy, shears: Dictionary[String, MHScale]) -> void:
+	# Legacy rules have precedence.
+	if proxy.x_scale or proxy.y_scale or proxy.z_scale or shears.is_empty():
+		return
+
+	# MakeHuman uses the first set in this order for the whole proxy.
+	for prefix: String in ["shear_", "l_shear_", "r_shear_"]:
+		var shear_x: MHScale = shears.get(prefix + "x")
+		var shear_y: MHScale = shears.get(prefix + "y")
+		var shear_z: MHScale = shears.get(prefix + "z")
+		if shear_x and shear_y and shear_z:
+			proxy.x_scale = shear_x
+			proxy.y_scale = shear_y
+			proxy.z_scale = shear_z
+			return
+
+	push_error("No complete proxy shear set with X, Y, and Z: ", shears.keys())
 
 
 static func _parse_scale(value: String, line_index: int) -> MHScale:
@@ -154,6 +179,26 @@ static func _parse_scale(value: String, line_index: int) -> MHScale:
 	scale.max_vertex = parts[1].to_int()
 	scale.factor = parts[2].to_float()
 	return scale
+
+
+static func _parse_shear(value: String, line_index: int) -> MHScale:
+	var parts := value.split(" ", false)
+	if parts.size() != 4:
+		push_error("Invalid shear at %d: '%s'" % [line_index, value])
+		return null
+
+	# An axis-aligned box maps offsets by signed axis ratios, without translation.
+	var distance := parts[3].to_float() - parts[2].to_float()
+	if is_zero_approx(distance):
+		push_error("Zero-width shear reference at %d: '%s'" % [line_index, value])
+		return null
+
+	var shear := MHScale.new()
+	shear.min_vertex = parts[0].to_int()
+	shear.max_vertex = parts[1].to_int()
+	shear.factor = distance
+	shear.signed_distance = true
+	return shear
 
 
 static func _parse_vertex_mapping(line: String, proxy: MHProxy) -> bool:

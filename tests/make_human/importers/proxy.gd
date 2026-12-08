@@ -77,3 +77,33 @@ func test_delete_verts() -> void:
 	assert(proxy.material)
 	assert_eq(proxy.ref_a.size(), 2205)
 	assert_eq(proxy.delete_verts.size(), 214)
+
+
+func test_shear_references() -> void:
+	var importer := MHProxyImporter.new()
+
+	var saver := TestResourceSaver.new()
+	ResourceSaver.add_resource_format_saver(saver, true)
+
+	var error := importer._import(
+		"res://characters/visuals/make_human/items/jewelry/elvs_f_earring_array1_l/elvs_f_earring_array1_l.mhclo",
+		"",
+		{ },
+		[],
+		[],
+	)
+	assert_eq(error, OK)
+
+	var proxy := saver.resource as MHProxy
+	assert(proxy.x_scale and proxy.y_scale and proxy.z_scale)
+	assert_eq(
+		Vector2i(proxy.x_scale.min_vertex, proxy.x_scale.max_vertex),
+		Vector2i(11998, 5399),
+		"the left shear set takes precedence over the right set",
+	)
+	assert_approx_eq(
+		Vector3(proxy.x_scale.factor, proxy.y_scale.factor, proxy.z_scale.factor),
+		Vector3(-1.3980, 2.2028, 1.8441),
+		1e-6,
+		"shear factors should use signed source coordinate differences",
+	)

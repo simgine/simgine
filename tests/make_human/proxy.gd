@@ -161,6 +161,41 @@ func test_combined_masks() -> void:
 	)
 
 
+func test_shear_fitting() -> void:
+	var instance := _create_instance()
+	await get_tree().process_frame
+
+	var earring := MHProxyInstance.new()
+	earring.proxy = preload(
+		"res://characters/visuals/make_human/items/jewelry/elvs_f_earring_array1_l/elvs_f_earring_array1_l.mhclo"
+	)
+	instance.add_child(earring)
+
+	await get_tree().process_frame
+
+	# The first earring vertex uses a shear rule with a negative X reference distance.
+	_assert_positions(earring, { 0: Vector3(0.072869762778, 1.516613602638, 0.038347497582) })
+
+
+func test_unscaled_offset_units() -> void:
+	var instance := _create_instance()
+	await get_tree().process_frame
+
+	var proxy := ELEGANT_SUIT.duplicate() as MHProxy
+	proxy.x_scale = null
+	proxy.y_scale = null
+	proxy.z_scale = null
+
+	var clothing := MHProxyInstance.new()
+	clothing.proxy = proxy
+	instance.add_child(clothing)
+
+	await get_tree().process_frame
+
+	# The outer sleeve offset is converted to meters without any fitting rules.
+	_assert_positions(clothing, { 1795: Vector3(-0.429772704840, 1.006226301193, 0.203490167856) })
+
+
 func _create_instance() -> MHBodyInstance:
 	var skeleton := MHSkeleton.new()
 	add_child(skeleton)

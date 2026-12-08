@@ -158,8 +158,10 @@ func get_vertex_count() -> int:
 
 
 func _calculate_offset_scale(body_vertices: PackedVector3Array) -> Vector3:
+	# Source offsets are in decimeters.
+	const SCALE_TO_METERS := 0.1
 	return Vector3(
-		x_scale.calculate(body_vertices, Vector3.AXIS_X),
-		y_scale.calculate(body_vertices, Vector3.AXIS_Y),
-		z_scale.calculate(body_vertices, Vector3.AXIS_Z),
+		x_scale.calculate(body_vertices, Vector3.AXIS_X) if x_scale else SCALE_TO_METERS,
+		y_scale.calculate(body_vertices, Vector3.AXIS_Y) if y_scale else SCALE_TO_METERS,
+		z_scale.calculate(body_vertices, Vector3.AXIS_Z) if z_scale else SCALE_TO_METERS,
 	)

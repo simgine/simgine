@@ -20,6 +20,9 @@ extends Resource
 ## Must not be zero.
 @export var factor: float
 
+## Whether to use the signed coordinate difference instead of its absolute value.
+@export var signed_distance: bool
+
 
 ## Calculates the [MHProxy] offset scale for the given body axis.
 ##
@@ -31,4 +34,8 @@ func calculate(body_vertices: PackedVector3Array, axis: int) -> float:
 	var minimum := body_vertices[min_vertex][axis]
 	var maximum := body_vertices[max_vertex][axis]
 
-	return absf(maximum - minimum) / factor
+	var distance := maximum - minimum
+	if not signed_distance:
+		distance = absf(distance)
+
+	return distance / factor

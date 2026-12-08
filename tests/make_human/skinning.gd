@@ -3,6 +3,9 @@ extends TestSuite
 
 # Configured with the game-engine rig and its bone weights.
 const BODY := preload("res://characters/visuals/make_human/body.tres")
+const SPORTS_SUIT := preload(
+	"res://characters/visuals/make_human/items/clothes/female_sportsuit01/female_sportsuit01.mhclo"
+)
 
 
 func test_mesh_weights() -> void:
@@ -49,17 +52,14 @@ func test_body_weights() -> void:
 
 func test_proxy_weights() -> void:
 	# Contains three-reference blends and UV seams.
-	var proxy := load(
-		"res://characters/visuals/make_human/items/clothes/female_sportsuit01/female_sportsuit01.mhclo"
-	) as MHProxy
-	var skinning := BODY.get_proxy_skinning(proxy)
+	var skinning := BODY.get_proxy_skinning(SPORTS_SUIT)
 
 	# Recorded on the sportsuit with the configured game-engine rig.
 	# Upper torso: spine_03, spine_02, upperarm_l, spine_01.
 	# A sub-threshold influence is filtered before normalization.
 	_assert_influences(
 		skinning,
-		proxy.geometry,
+		SPORTS_SUIT.geometry,
 		0,
 		[12, 11, 15, 10, 0, 0, 0, 0],
 		[0.864434003830, 0.120375126600, 0.010799696669, 0.004391174763, 0, 0, 0, 0],
@@ -68,7 +68,7 @@ func test_proxy_weights() -> void:
 	# All render copies must retain the same blended influences.
 	_assert_influences(
 		skinning,
-		proxy.geometry,
+		SPORTS_SUIT.geometry,
 		44,
 		[13, 15, 21, 12, 0, 0, 0, 0],
 		[0.437000513077, 0.267681658268, 0.183887720108, 0.111430101097, 0, 0, 0, 0],
@@ -77,7 +77,7 @@ func test_proxy_weights() -> void:
 
 func test_direct_mapping() -> void:
 	# Includes direct vertex mappings alongside its three-reference fits.
-	var proxy := load("res://characters/visuals/make_human/items/hair/afro01/afro01.mhclo") as MHProxy
+	var proxy := preload("res://characters/visuals/make_human/items/hair/afro01/afro01.mhclo")
 	var skinning := BODY.get_proxy_skinning(proxy)
 
 	# Afro vertex 887 maps only to body vertex 12015: head and neck_01.
@@ -93,16 +93,13 @@ func test_direct_mapping() -> void:
 
 func test_influence_filtering() -> void:
 	# Has negative fitting factors that yield negative bone contributions.
-	var proxy := load(
-		"res://characters/visuals/make_human/items/clothes/female_sportsuit01/female_sportsuit01.mhclo"
-	) as MHProxy
-	var skinning := BODY.get_proxy_skinning(proxy)
+	var skinning := BODY.get_proxy_skinning(SPORTS_SUIT)
 
 	# spine_01 contributes about -0.00207: rejected despite its magnitude exceeding 0.001.
 	# spine_03 and spine_02 are renormalized.
 	_assert_influences(
 		skinning,
-		proxy.geometry,
+		SPORTS_SUIT.geometry,
 		792,
 		[12, 11, 0, 0, 0, 0, 0, 0],
 		[0.979588508606, 0.020411482081, 0, 0, 0, 0, 0, 0],

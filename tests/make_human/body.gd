@@ -325,7 +325,7 @@ func _create_instance() -> MHBodyInstance:
 	add_child(skeleton)
 
 	var instance := MHBodyInstance.new()
-	instance.body = load("res://characters/visuals/make_human/body.tres") as MHBody
+	instance.body = preload("res://characters/visuals/make_human/body.tres")
 	skeleton.add_child(instance)
 	instance.skeleton_node = skeleton
 

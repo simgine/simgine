@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://kuslgmjbijha"
+path="res://.godot/imported/brass_circlet_crown.mhmat-8a857ecf9696509abd8af49f250621d6.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_brass_circlet_crown/brass_circlet_crown.mhmat"
+dest_files=["res://.godot/imported/brass_circlet_crown.mhmat-8a857ecf9696509abd8af49f250621d6.res"]
+
+[params]
+

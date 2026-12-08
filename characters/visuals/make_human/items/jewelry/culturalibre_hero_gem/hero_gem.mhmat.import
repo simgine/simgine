@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://bhypg8onar81m"
+path="res://.godot/imported/hero_gem.mhmat-5b125c4f606db913ef123159625b4278.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/culturalibre_hero_gem/hero_gem.mhmat"
+dest_files=["res://.godot/imported/hero_gem.mhmat-5b125c4f606db913ef123159625b4278.res"]
+
+[params]
+

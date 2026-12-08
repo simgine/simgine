@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://bmw0d1ygohg32"
+path="res://.godot/imported/pearl_earrings.mhmat-75e02dea38d30c3fd3c6a260e96781bd.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/toigo_pearl_earrings/pearl_earrings.mhmat"
+dest_files=["res://.godot/imported/pearl_earrings.mhmat-75e02dea38d30c3fd3c6a260e96781bd.res"]
+
+[params]
+

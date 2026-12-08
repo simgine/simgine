@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://dr2r8052le3c6"
+path="res://.godot/imported/toigo_pearl_necklace.mhclo-a83603995ce8c5bd0383d5a7734be590.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/toigo_pearl_necklace/toigo_pearl_necklace.mhclo"
+dest_files=["res://.godot/imported/toigo_pearl_necklace.mhclo-a83603995ce8c5bd0383d5a7734be590.res"]
+
+[params]
+

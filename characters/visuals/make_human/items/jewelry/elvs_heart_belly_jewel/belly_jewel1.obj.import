@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://bjrhfeynvsbhi"
+path="res://.godot/imported/belly_jewel1.obj-a09c48e3550dbbe3fc7b5a0b81bcf354.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_heart_belly_jewel/belly_jewel1.obj"
+dest_files=["res://.godot/imported/belly_jewel1.obj-a09c48e3550dbbe3fc7b5a0b81bcf354.res"]
+
+[params]
+

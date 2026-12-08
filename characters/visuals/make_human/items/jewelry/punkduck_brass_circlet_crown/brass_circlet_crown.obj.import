@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://ba2j03ygliavt"
+path="res://.godot/imported/brass_circlet_crown.obj-3fbd66d87eeb7b3b7c842e5a8d61bd52.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_brass_circlet_crown/brass_circlet_crown.obj"
+dest_files=["res://.godot/imported/brass_circlet_crown.obj-3fbd66d87eeb7b3b7c842e5a8d61bd52.res"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://bqxqxwpn0bjk2"
+path="res://.godot/imported/naval_ring_heartfob.obj-5152f0aaa15155fea28563dfa2e7220e.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_navel_ring_heartfob/naval_ring_heartfob.obj"
+dest_files=["res://.godot/imported/naval_ring_heartfob.obj-5152f0aaa15155fea28563dfa2e7220e.res"]
+
+[params]
+

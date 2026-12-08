@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://dnqrollut8vdp"
+path="res://.godot/imported/elvs_heart_belly_jewel.mhclo-a25f6a1e1054c8227e2746f88dd8ac02.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_heart_belly_jewel/elvs_heart_belly_jewel.mhclo"
+dest_files=["res://.godot/imported/elvs_heart_belly_jewel.mhclo-a25f6a1e1054c8227e2746f88dd8ac02.res"]
+
+[params]
+

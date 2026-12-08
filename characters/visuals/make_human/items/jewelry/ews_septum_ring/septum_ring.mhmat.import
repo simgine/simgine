@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://bgcxhpmvhne3d"
+path="res://.godot/imported/septum_ring.mhmat-fea6ab61f02f6dfc77dd49c7e390bf8b.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/ews_septum_ring/septum_ring.mhmat"
+dest_files=["res://.godot/imported/septum_ring.mhmat-fea6ab61f02f6dfc77dd49c7e390bf8b.res"]
+
+[params]
+

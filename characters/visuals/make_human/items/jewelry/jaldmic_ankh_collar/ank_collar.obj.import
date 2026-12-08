@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://chqnvhlhjvn1v"
+path="res://.godot/imported/ank_collar.obj-a7d13b347f41636c61a5b1fa4c144227.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/jaldmic_ankh_collar/ank_collar.obj"
+dest_files=["res://.godot/imported/ank_collar.obj-a7d13b347f41636c61a5b1fa4c144227.res"]
+
+[params]
+

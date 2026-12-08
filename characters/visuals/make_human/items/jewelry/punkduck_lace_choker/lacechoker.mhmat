@@ -1,0 +1,33 @@
+# Material definition for lacechoker
+
+name lacechoker
+description Lacechoker material
+ambientColor 0.247058823529 0.247058823529 0.247058823529
+diffuseColor 1.0 1.0 1.0
+specularColor 0.0 0.0 0.0
+shininess 0.1961
+emissiveColor 0.0 0.0 0.0
+opacity 1.0
+translucency 0.0
+
+shadeless False
+wireframe False
+transparent True
+alphaToCoverage True
+backfaceCull False
+depthless False
+
+castShadows True
+
+receiveShadows True
+
+diffuseTexture lacechoker.png
+
+shaderConfig ambientOcclusion True
+shaderConfig normal False
+shaderConfig bump False
+shaderConfig displacement False
+shaderConfig vertexColors False
+shaderConfig spec False
+shaderConfig transparency True
+shaderConfig diffuse True

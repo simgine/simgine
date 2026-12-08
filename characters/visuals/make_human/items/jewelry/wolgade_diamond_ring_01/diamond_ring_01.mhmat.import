@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://dt7stcbci0v8m"
+path="res://.godot/imported/diamond_ring_01.mhmat-0763270064c641dbba7b260cbdd9e05c.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/wolgade_diamond_ring_01/diamond_ring_01.mhmat"
+dest_files=["res://.godot/imported/diamond_ring_01.mhmat-0763270064c641dbba7b260cbdd9e05c.res"]
+
+[params]
+

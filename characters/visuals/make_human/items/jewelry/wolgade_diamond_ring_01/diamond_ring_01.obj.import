@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://b3ya4ahbrvvpx"
+path="res://.godot/imported/diamond_ring_01.obj-53dd6f84513c8d6c03042df60f2877ee.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/wolgade_diamond_ring_01/diamond_ring_01.obj"
+dest_files=["res://.godot/imported/diamond_ring_01.obj-53dd6f84513c8d6c03042df60f2877ee.res"]
+
+[params]
+

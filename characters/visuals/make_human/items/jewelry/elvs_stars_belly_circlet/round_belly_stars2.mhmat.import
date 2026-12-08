@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://b7hoovoqdrwy"
+path="res://.godot/imported/round_belly_stars2.mhmat-3e02f9d71fe4e6453256e1cdaa0d1685.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_stars_belly_circlet/round_belly_stars2.mhmat"
+dest_files=["res://.godot/imported/round_belly_stars2.mhmat-3e02f9d71fe4e6453256e1cdaa0d1685.res"]
+
+[params]
+

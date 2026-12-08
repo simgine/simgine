@@ -1,0 +1,37 @@
+# Material definition for material.009Material
+
+name material.009Material
+description Belly_jewel1 material
+ambientColor 0.505882352941 0.0 0.0
+diffuseColor 1.0 1.0 1.0
+specularColor 1.0 0.552941176471 0.521568627451
+shininess 1.0
+emissiveColor 0.533333333333 0.0 0.0
+opacity 1.0
+translucency 1.0
+
+shadeless False
+wireframe False
+transparent True
+alphaToCoverage True
+backfaceCull False
+depthless False
+
+castShadows True
+
+receiveShadows True
+
+diffuseTexture sparklemetal6.png
+
+shader shaders/glsl/phong
+
+shaderParam litsphereTexture litspheres/lit_leather.png
+
+shaderConfig ambientOcclusion True
+shaderConfig normal False
+shaderConfig bump False
+shaderConfig displacement False
+shaderConfig vertexColors False
+shaderConfig spec False
+shaderConfig transparency True
+shaderConfig diffuse True

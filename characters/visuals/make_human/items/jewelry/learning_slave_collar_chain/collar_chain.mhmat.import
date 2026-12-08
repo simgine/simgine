@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://6fyegkuo5w3l"
+path="res://.godot/imported/collar_chain.mhmat-478eb6180c0348eb6df2b51e72f71134.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/learning_slave_collar_chain/collar_chain.mhmat"
+dest_files=["res://.godot/imported/collar_chain.mhmat-478eb6180c0348eb6df2b51e72f71134.res"]
+
+[params]
+

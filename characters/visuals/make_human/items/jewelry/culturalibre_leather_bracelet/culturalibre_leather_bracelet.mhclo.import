@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://dkvtbju1peiwc"
+path="res://.godot/imported/culturalibre_leather_bracelet.mhclo-5c9e68ad02543e0a33cd9898ae3ad497.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/culturalibre_leather_bracelet/culturalibre_leather_bracelet.mhclo"
+dest_files=["res://.godot/imported/culturalibre_leather_bracelet.mhclo-5c9e68ad02543e0a33cd9898ae3ad497.res"]
+
+[params]
+

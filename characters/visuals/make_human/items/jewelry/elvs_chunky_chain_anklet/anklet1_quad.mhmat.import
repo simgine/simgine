@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://clw1nfxf1hlva"
+path="res://.godot/imported/anklet1_quad.mhmat-d0e192e62d2cf32d00c014a43d48be4a.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_chunky_chain_anklet/anklet1_quad.mhmat"
+dest_files=["res://.godot/imported/anklet1_quad.mhmat-d0e192e62d2cf32d00c014a43d48be4a.res"]
+
+[params]
+

@@ -1,0 +1,33 @@
+# Material definition for Spike_collar
+
+name Spike_collar
+description Spike_collar material
+ambientColor 0.513725490196 0.513725490196 0.513725490196
+diffuseColor 1.0 1.0 1.0
+specularColor 0.545098039216 0.545098039216 0.545098039216
+shininess 0.2
+emissiveColor 0.0 0.0 0.0
+opacity 1.0
+translucency 0.0
+
+shadeless False
+wireframe False
+transparent False
+alphaToCoverage True
+backfaceCull True
+depthless False
+
+castShadows True
+
+receiveShadows True
+
+diffuseTexture spike_collar.png
+
+shaderConfig ambientOcclusion True
+shaderConfig normal True
+shaderConfig bump True
+shaderConfig displacement True
+shaderConfig vertexColors True
+shaderConfig spec True
+shaderConfig transparency True
+shaderConfig diffuse True

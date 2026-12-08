@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://mo584pixb07e"
+path="res://.godot/imported/cc_necklace1.obj-2927d3df3e8639e9fc37add9334161c4.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_candy_cane_necklace/cc_necklace1.obj"
+dest_files=["res://.godot/imported/cc_necklace1.obj-2927d3df3e8639e9fc37add9334161c4.res"]
+
+[params]
+

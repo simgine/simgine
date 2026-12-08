@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://lavw8bqn5mia"
+path="res://.godot/imported/doublehoops_elv1.obj-4bdfdcea698f0173323d21a77cc9b911.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_double_hoops/doublehoops_elv1.obj"
+dest_files=["res://.godot/imported/doublehoops_elv1.obj-4bdfdcea698f0173323d21a77cc9b911.res"]
+
+[params]
+

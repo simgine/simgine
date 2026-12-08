@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://gh51mc4pa5c8"
+path="res://.godot/imported/spike_collar.obj-ab02322d53109148e502409f63b03ae5.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_spike_collar/spike_collar.obj"
+dest_files=["res://.godot/imported/spike_collar.obj-ab02322d53109148e502409f63b03ae5.res"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://blj0o16kicegd"
+path="res://.godot/imported/wolgade_diamond_ring_01.mhclo-2005020804f915a0179244c39811d831.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/wolgade_diamond_ring_01/wolgade_diamond_ring_01.mhclo"
+dest_files=["res://.godot/imported/wolgade_diamond_ring_01.mhclo-2005020804f915a0179244c39811d831.res"]
+
+[params]
+

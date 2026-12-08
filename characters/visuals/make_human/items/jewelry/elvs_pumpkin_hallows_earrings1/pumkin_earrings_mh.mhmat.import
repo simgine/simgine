@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://b3bjy3toi6i58"
+path="res://.godot/imported/pumkin_earrings_mh.mhmat-6be41e26ab86375686abcc8590dd81c8.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_pumpkin_hallows_earrings1/pumkin_earrings_mh.mhmat"
+dest_files=["res://.godot/imported/pumkin_earrings_mh.mhmat-6be41e26ab86375686abcc8590dd81c8.res"]
+
+[params]
+

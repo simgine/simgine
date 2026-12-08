@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://bgyo58jh7logi"
+path="res://.godot/imported/Ring_1.mhmat-41f868518827af1212472fadbfa459bf.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/joachip_ring_1/Ring_1.mhmat"
+dest_files=["res://.godot/imported/Ring_1.mhmat-41f868518827af1212472fadbfa459bf.res"]
+
+[params]
+

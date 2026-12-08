@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://mknbjogcphao"
+path="res://.godot/imported/elvs_double_hoops.mhclo-7dc03988646ed001867591aa86f16350.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_double_hoops/elvs_double_hoops.mhclo"
+dest_files=["res://.godot/imported/elvs_double_hoops.mhclo-7dc03988646ed001867591aa86f16350.res"]
+
+[params]
+

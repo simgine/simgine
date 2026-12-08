@@ -1,0 +1,40 @@
+# Material definition for material_3Material
+
+name material_3Material
+description Malefacejewels1 material
+ambientColor 1.0 1.0 1.0
+diffuseColor 0.0549 0.6392 0.04314
+specularColor 1.0 1.0 1.0
+shininess 0.0
+emissiveColor 0.0 0.0 0.0
+opacity 1.0
+translucency 0.0
+
+shadeless False
+wireframe False
+transparent True
+alphaToCoverage True
+backfaceCull False
+depthless False
+
+castShadows True
+
+receiveShadows True
+
+diffuseTexture malefacej1tex1.png
+
+shader shaders/glsl/litsphere
+
+shaderParam AdditiveShading 0.04
+shaderParam litsphereTexture litspheres/lit_refl_sharp_aniso_hard.png
+
+shaderDefine CALC_NORMAL_Z
+
+shaderConfig ambientOcclusion True
+shaderConfig normal False
+shaderConfig bump False
+shaderConfig displacement False
+shaderConfig vertexColors False
+shaderConfig spec False
+shaderConfig transparency True
+shaderConfig diffuse True

@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://brg1kv3u6w566"
+path="res://.godot/imported/hoop_earrings.mhmat-f59f884cb116b1e7d86c52941a592ad3.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/ews_hoop_earrings/hoop_earrings.mhmat"
+dest_files=["res://.godot/imported/hoop_earrings.mhmat-f59f884cb116b1e7d86c52941a592ad3.res"]
+
+[params]
+

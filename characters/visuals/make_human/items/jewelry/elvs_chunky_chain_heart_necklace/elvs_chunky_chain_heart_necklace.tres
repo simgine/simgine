@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LookItem" format=3]
+
+[ext_resource type="Script" uid="uid://bc4jama1ho3n0" path="res://characters/look_item.gd" id="1_item"]
+[ext_resource type="Resource" path="res://characters/look_slots/necklace.tres" id="2_slot"]
+[ext_resource type="Script" uid="uid://cur02sbwq0xrt" path="res://characters/outfit_categories/outfit_category.gd" id="3_outfit_category"]
+[ext_resource type="Resource" uid="uid://bhnv5c2le3d7n" path="res://characters/outfit_categories/everyday.tres" id="4_category"]
+
+[resource]
+script = ExtResource("1_item")
+name = "Heart Locket Necklace"
+license = "CC-BY"
+author = "Elvaerwyn"
+tags = PackedStringArray("necklace")
+outfit_categories = Array[ExtResource("3_outfit_category")]([ExtResource("4_category")])
+slot = ExtResource("2_slot")
+asset_path = "res://characters/visuals/make_human/items/jewelry/elvs_chunky_chain_heart_necklace/elvs_chunky_chain_heart_necklace.mhclo"
+metadata/_custom_type_script = "uid://bc4jama1ho3n0"

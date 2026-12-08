@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://om5hlxocc44y"
+path="res://.godot/imported/care_bears_no_heart_enchanted_gemstone.mhmat-c9d4e56853f71b9e086c74a74e0f5583.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/jaldmic_no_heart_enchanted_gemstone/care_bears_no_heart_enchanted_gemstone.mhmat"
+dest_files=["res://.godot/imported/care_bears_no_heart_enchanted_gemstone.mhmat-c9d4e56853f71b9e086c74a74e0f5583.res"]
+
+[params]
+

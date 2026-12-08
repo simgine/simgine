@@ -1,0 +1,81 @@
+# This is a material file for MakeHuman, produced by MakeSkin
+
+// Metadata
+
+name Ring_1
+license CC0
+
+// Color
+
+diffuseColor 1.0000 1.0000 1.0000
+specularColor 0.9000 0.9000 0.9000
+viewPortColor 1.0000 0.8000 0.5000
+
+// Texture
+
+diffuseTexture Ring_1_diffuse.jpg
+normalmapTexture Ring_1_normal.jpg
+transmissionmapTexture Ring_1_transmission.jpg
+transparencymapTexture Ring_1_transmission.jpg
+roughnessmapTexture Ring_1_roughness.jpg
+metallicmapTexture Ring_1_metallic.jpg
+
+// Intensity
+
+diffuseIntensity 0.6667
+normalmapIntensity 1.0
+transparencymapIntensity 1.0
+
+// SSS
+
+
+// Various
+
+litsphereTexture lit_leather
+metallic 0.1000
+ior 1.4500
+roughness 0.10
+shininess 0.01
+opacity 1.0000
+shadeless False
+wireframe False
+transparent False
+alphaToCoverage False
+backfaceCull True
+depthless False
+castShadows True
+receiveShadows True
+autoBlendSkin False
+
+// Shader properties (only affects how things look in MakeHuman)
+
+shader shaders/glsl/litsphere
+shaderParam litsphereTexture Ring_1_roughness.jpg
+shaderConfig normal True
+
+// The following settings would also have been valid, but do currently not have a value
+//
+// tag
+// description
+// uuid
+// homepage
+// author
+// shaderParam
+// emissiveColor
+// ambientColor
+// bumpmapTexture
+// displacementmapTexture
+// specularmapTexture
+// transparencymapTexture
+// aomapTexture
+// bumpmapIntensity
+// displacementMapIntensity
+// specularmapIntensity
+// aomapIntensity
+// sssEnabled
+// sssRScale
+// sssGScale
+// sssBScale
+// blendMaterial
+// blendParticles
+// translucency

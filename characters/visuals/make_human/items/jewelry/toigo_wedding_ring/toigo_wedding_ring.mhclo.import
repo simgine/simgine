@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://dkanvmyn7rkrj"
+path="res://.godot/imported/toigo_wedding_ring.mhclo-691c64425bf7e10c0697d7b2ef5af616.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/toigo_wedding_ring/toigo_wedding_ring.mhclo"
+dest_files=["res://.godot/imported/toigo_wedding_ring.mhclo-691c64425bf7e10c0697d7b2ef5af616.res"]
+
+[params]
+

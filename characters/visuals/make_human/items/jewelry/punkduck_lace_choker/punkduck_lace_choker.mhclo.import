@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://dewo4b4memy5u"
+path="res://.godot/imported/punkduck_lace_choker.mhclo-fc87a1e0fa32b4e46e443186df4cbf71.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_lace_choker/punkduck_lace_choker.mhclo"
+dest_files=["res://.godot/imported/punkduck_lace_choker.mhclo-fc87a1e0fa32b4e46e443186df4cbf71.res"]
+
+[params]
+

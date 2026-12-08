@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://uso8j3rpl8kh"
+path="res://.godot/imported/heroine_lightning_earrings.obj-97432f5e737008ae16006e2bcd4ac1df.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/culturalibre_heroine_lightning_earrings/heroine_lightning_earrings.obj"
+dest_files=["res://.godot/imported/heroine_lightning_earrings.obj-97432f5e737008ae16006e2bcd4ac1df.res"]
+
+[params]
+

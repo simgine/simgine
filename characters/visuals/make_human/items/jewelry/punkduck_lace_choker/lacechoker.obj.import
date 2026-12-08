@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://bwx2xfdxl6kvs"
+path="res://.godot/imported/lacechoker.obj-01f5266d0f971bcdd92b2bb9a660d504.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_lace_choker/lacechoker.obj"
+dest_files=["res://.godot/imported/lacechoker.obj-01f5266d0f971bcdd92b2bb9a660d504.res"]
+
+[params]
+

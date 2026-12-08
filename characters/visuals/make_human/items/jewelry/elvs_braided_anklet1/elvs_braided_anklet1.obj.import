@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://dmuhe05ul62xf"
+path="res://.godot/imported/elvs_braided_anklet1.obj-cb09c6eeab2ec9d8470a2e9a3e1f9850.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_braided_anklet1/elvs_braided_anklet1.obj"
+dest_files=["res://.godot/imported/elvs_braided_anklet1.obj-cb09c6eeab2ec9d8470a2e9a3e1f9850.res"]
+
+[params]
+

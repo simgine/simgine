@@ -1,0 +1,14 @@
+# MakeHuman Material definition
+
+name model_material_u1_v1Material
+
+// Color shading attributes
+diffuseColor  1 1 1
+specularColor  0.1 0.1 0.1
+shininess 1
+opacity 1
+
+// Textures and properties
+diffuseTexture tex_u1_v1.jpeg
+
+

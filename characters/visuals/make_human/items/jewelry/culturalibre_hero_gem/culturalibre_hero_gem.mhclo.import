@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://x5u2u6rayvbt"
+path="res://.godot/imported/culturalibre_hero_gem.mhclo-2d38d0b877406c3b8d4c0e27f70e4b6d.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/culturalibre_hero_gem/culturalibre_hero_gem.mhclo"
+dest_files=["res://.godot/imported/culturalibre_hero_gem.mhclo-2d38d0b877406c3b8d4c0e27f70e4b6d.res"]
+
+[params]
+

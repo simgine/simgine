@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://cb2tb1iep1mv0"
+path="res://.godot/imported/twisted_pearl_necklace.obj-0594c7048c5338573f8c9ce8ac53e058.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_twisted_pearl_necklace/twisted_pearl_necklace.obj"
+dest_files=["res://.godot/imported/twisted_pearl_necklace.obj-0594c7048c5338573f8c9ce8ac53e058.res"]
+
+[params]
+

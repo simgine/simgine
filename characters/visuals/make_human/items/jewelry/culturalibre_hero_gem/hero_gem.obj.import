@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://dhnlrve4517nw"
+path="res://.godot/imported/hero_gem.obj-0a4a2ca08e49bfc70bd5e0d22e0ae3b6.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/culturalibre_hero_gem/hero_gem.obj"
+dest_files=["res://.godot/imported/hero_gem.obj-0a4a2ca08e49bfc70bd5e0d22e0ae3b6.res"]
+
+[params]
+

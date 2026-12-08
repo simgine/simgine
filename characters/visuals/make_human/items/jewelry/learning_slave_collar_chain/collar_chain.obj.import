@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://wvpcylctdd83"
+path="res://.godot/imported/collar_chain.obj-af69e605c8fa025a2b243827e22d0f7e.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/learning_slave_collar_chain/collar_chain.obj"
+dest_files=["res://.godot/imported/collar_chain.obj-af69e605c8fa025a2b243827e22d0f7e.res"]
+
+[params]
+

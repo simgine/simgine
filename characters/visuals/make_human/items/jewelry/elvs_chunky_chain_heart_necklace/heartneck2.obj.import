@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://c60xl8tj8fren"
+path="res://.godot/imported/heartneck2.obj-78a627f0757305d53151712de3b8b4d7.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_chunky_chain_heart_necklace/heartneck2.obj"
+dest_files=["res://.godot/imported/heartneck2.obj-78a627f0757305d53151712de3b8b4d7.res"]
+
+[params]
+

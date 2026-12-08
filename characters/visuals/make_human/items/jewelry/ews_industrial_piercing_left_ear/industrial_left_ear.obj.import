@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://cqm4ov72cwcm6"
+path="res://.godot/imported/industrial_left_ear.obj-e351283db618dc773df6469c29324a66.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/ews_industrial_piercing_left_ear/industrial_left_ear.obj"
+dest_files=["res://.godot/imported/industrial_left_ear.obj-e351283db618dc773df6469c29324a66.res"]
+
+[params]
+

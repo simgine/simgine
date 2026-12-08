@@ -1,0 +1,37 @@
+# Material definition for Brass_circlet_crown
+
+name Brass_circlet_crown
+description Brass_circlet_crown material
+ambientColor 0.517647058824 0.517647058824 0.517647058824
+diffuseColor 1.0 1.0 1.0
+specularColor 1.0 0.498039215686 0.250980392157
+shininess 0.2
+emissiveColor 0.0 0.0 0.0
+opacity 1.0
+translucency 0.0
+
+shadeless False
+wireframe False
+transparent False
+alphaToCoverage True
+backfaceCull True
+depthless False
+
+castShadows True
+
+receiveShadows True
+
+diffuseTexture brass_circlet_crown.png
+
+shader shaders/glsl/litsphere
+
+shaderParam litsphereTexture litspheres/lit_refl_sharp_aniso_hard.png
+
+shaderConfig ambientOcclusion True
+shaderConfig normal True
+shaderConfig bump True
+shaderConfig displacement True
+shaderConfig vertexColors True
+shaderConfig spec True
+shaderConfig transparency True
+shaderConfig diffuse True

@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://bu61nrlgqdbfh"
+path="res://.godot/imported/toigo_pearl_earrings.mhclo-10831e7eb39208c5ff4d294dab45c8d5.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/toigo_pearl_earrings/toigo_pearl_earrings.mhclo"
+dest_files=["res://.godot/imported/toigo_pearl_earrings.mhclo-10831e7eb39208c5ff4d294dab45c8d5.res"]
+
+[params]
+

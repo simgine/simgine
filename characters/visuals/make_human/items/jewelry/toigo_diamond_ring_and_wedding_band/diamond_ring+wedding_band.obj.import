@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://dp8jebdeil364"
+path="res://.godot/imported/diamond_ring+wedding_band.obj-b52dbaea41bbff74b63078adbd897f2a.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/toigo_diamond_ring_and_wedding_band/diamond_ring+wedding_band.obj"
+dest_files=["res://.godot/imported/diamond_ring+wedding_band.obj-b52dbaea41bbff74b63078adbd897f2a.res"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://bc70if226kuiy"
+path="res://.godot/imported/elvs_circle_chain_anklet1.obj-b8bcd350f0c9cb8987402af8837c2e69.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_circle_chain_anklet1/elvs_circle_chain_anklet1.obj"
+dest_files=["res://.godot/imported/elvs_circle_chain_anklet1.obj-b8bcd350f0c9cb8987402af8837c2e69.res"]
+
+[params]
+

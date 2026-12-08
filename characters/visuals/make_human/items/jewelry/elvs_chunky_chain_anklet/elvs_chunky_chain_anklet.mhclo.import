@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://br80mt1eklg7"
+path="res://.godot/imported/elvs_chunky_chain_anklet.mhclo-6154d62a1c0e6c9ce06ffd2c7903979b.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_chunky_chain_anklet/elvs_chunky_chain_anklet.mhclo"
+dest_files=["res://.godot/imported/elvs_chunky_chain_anklet.mhclo-6154d62a1c0e6c9ce06ffd2c7903979b.res"]
+
+[params]
+

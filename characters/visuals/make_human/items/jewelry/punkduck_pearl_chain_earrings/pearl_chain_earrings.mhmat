@@ -1,0 +1,38 @@
+# Material definition for Pearl_chain_earrings
+
+name Pearl_chain_earrings
+description Pearl_chain_earrings material
+ambientColor 0.847058823529 0.847058823529 0.847058823529
+diffuseColor 0.827450980392 0.827450980392 0.827450980392
+specularColor 1.0 1.0 1.0
+shininess 0.2
+emissiveColor 0.0 0.0 0.0
+opacity 1.0
+translucency 0.0
+
+shadeless False
+wireframe False
+transparent False
+alphaToCoverage True
+backfaceCull True
+depthless False
+
+castShadows True
+
+receiveShadows True
+
+diffuseTexture pearl_chain_earrings.png
+
+shader shaders/glsl/litsphere
+
+shaderParam AdditiveShading 0.3
+shaderParam litsphereTexture litspheres/lit_refl_sharp_aniso_hard.png
+
+shaderConfig ambientOcclusion True
+shaderConfig normal True
+shaderConfig bump True
+shaderConfig displacement True
+shaderConfig vertexColors True
+shaderConfig spec True
+shaderConfig transparency True
+shaderConfig diffuse True

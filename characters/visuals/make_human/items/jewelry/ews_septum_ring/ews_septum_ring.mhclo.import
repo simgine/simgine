@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://ccotxxejjf8wv"
+path="res://.godot/imported/ews_septum_ring.mhclo-3a1627687cf2ca264c501b44ce5ce8ee.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/ews_septum_ring/ews_septum_ring.mhclo"
+dest_files=["res://.godot/imported/ews_septum_ring.mhclo-3a1627687cf2ca264c501b44ce5ce8ee.res"]
+
+[params]
+

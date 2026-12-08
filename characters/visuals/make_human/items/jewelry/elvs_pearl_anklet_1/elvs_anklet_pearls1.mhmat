@@ -1,0 +1,35 @@
+# Material definition for elvs_anklet_pearls1
+
+name elvs_anklet_pearls1
+description Elvs_anklet_pearls1 material
+ambientColor 0.9803921568627451 1.0 0.9333333333333333
+diffuseColor 0.5 0.45 0.45
+specularColor 0.9 0.9 0.9
+shininess 0.7
+emissiveColor 0.0 0.0 0.0
+opacity 1.0
+translucency 0.5
+
+shadeless False
+wireframe False
+transparent False
+alphaToCoverage True
+backfaceCull False
+depthless False
+
+castShadows True
+
+receiveShadows True
+
+shader shaders/glsl/phong
+
+shaderParam litsphereTexture litspheres/lit_refl_sharp_aniso_hard_blonde.png
+
+shaderConfig diffuse True
+shaderConfig bump True
+shaderConfig normal True
+shaderConfig displacement True
+shaderConfig spec True
+shaderConfig vertexColors True
+shaderConfig transparency True
+shaderConfig ambientOcclusion True

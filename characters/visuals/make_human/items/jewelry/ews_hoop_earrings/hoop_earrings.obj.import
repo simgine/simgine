@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://cnd5qm8jjdlvy"
+path="res://.godot/imported/hoop_earrings.obj-347fcb08b4368a72b149e2efe14d6b15.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/ews_hoop_earrings/hoop_earrings.obj"
+dest_files=["res://.godot/imported/hoop_earrings.obj-347fcb08b4368a72b149e2efe14d6b15.res"]
+
+[params]
+

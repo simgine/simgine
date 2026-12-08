@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://cl2vmoqenruh0"
+path="res://.godot/imported/Ring_1.obj-4465e3e6eeab8ec332f9e9ed2d8139d6.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/joachip_ring_1/Ring_1.obj"
+dest_files=["res://.godot/imported/Ring_1.obj-4465e3e6eeab8ec332f9e9ed2d8139d6.res"]
+
+[params]
+

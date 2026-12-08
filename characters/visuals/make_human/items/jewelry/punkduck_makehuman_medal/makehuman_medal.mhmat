@@ -1,0 +1,33 @@
+# Material definition for finishermedal
+
+name MakeHuman-Medal
+description MakeHuman-Medal material
+ambientColor 0.537254901961 0.537254901961 0.537254901961
+diffuseColor 1.0 1.0 1.0
+specularColor 0.658823529412 0.658823529412 0.658823529412
+shininess 0.4
+emissiveColor 0.0 0.0 0.0
+opacity 1.0
+translucency 0.0
+
+shadeless False
+wireframe False
+transparent False
+alphaToCoverage True
+backfaceCull True
+depthless False
+
+castShadows True
+
+receiveShadows True
+
+diffuseTexture makehuman_medal.png
+
+shaderConfig ambientOcclusion True
+shaderConfig normal False
+shaderConfig bump False
+shaderConfig displacement False
+shaderConfig vertexColors False
+shaderConfig spec False
+shaderConfig transparency True
+shaderConfig diffuse True

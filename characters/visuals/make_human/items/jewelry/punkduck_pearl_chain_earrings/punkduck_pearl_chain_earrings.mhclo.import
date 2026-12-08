@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://c5v57eh75mvdi"
+path="res://.godot/imported/punkduck_pearl_chain_earrings.mhclo-48e467b974c27edc9028c28bb7f47d9c.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_pearl_chain_earrings/punkduck_pearl_chain_earrings.mhclo"
+dest_files=["res://.godot/imported/punkduck_pearl_chain_earrings.mhclo-48e467b974c27edc9028c28bb7f47d9c.res"]
+
+[params]
+

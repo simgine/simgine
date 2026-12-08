@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://bvuevk68vdjtx"
+path="res://.godot/imported/ank_collar.mhmat-eed72424b42f7fd1734839fc9721fcf9.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/jaldmic_ankh_collar/ank_collar.mhmat"
+dest_files=["res://.godot/imported/ank_collar.mhmat-eed72424b42f7fd1734839fc9721fcf9.res"]
+
+[params]
+

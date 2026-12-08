@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://cnytaffihdj7d"
+path="res://.godot/imported/cl_spiral_bracelets.obj-d1d273de2f6e33440b1ac1404761c9af.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/culturalibre_cl_spiral_bracelets/cl_spiral_bracelets.obj"
+dest_files=["res://.godot/imported/cl_spiral_bracelets.obj-d1d273de2f6e33440b1ac1404761c9af.res"]
+
+[params]
+

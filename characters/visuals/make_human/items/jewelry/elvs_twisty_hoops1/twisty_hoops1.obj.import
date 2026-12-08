@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://b0mvtfe34lbp3"
+path="res://.godot/imported/twisty_hoops1.obj-34fa12efa8e94f26f2907015a84e7040.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_twisty_hoops1/twisty_hoops1.obj"
+dest_files=["res://.godot/imported/twisty_hoops1.obj-34fa12efa8e94f26f2907015a84e7040.res"]
+
+[params]
+

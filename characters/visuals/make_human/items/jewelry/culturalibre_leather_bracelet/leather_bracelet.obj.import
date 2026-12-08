@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://m47xajbkrjth"
+path="res://.godot/imported/leather_bracelet.obj-21884c45afa341ea7e5c345e8c648ba2.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/culturalibre_leather_bracelet/leather_bracelet.obj"
+dest_files=["res://.godot/imported/leather_bracelet.obj-21884c45afa341ea7e5c345e8c648ba2.res"]
+
+[params]
+

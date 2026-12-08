@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://ditk87n6244my"
+path="res://.godot/imported/elvs_candy_cane_necklace.mhclo-3a7946113616f8d346e3dc6d0b6b38ca.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_candy_cane_necklace/elvs_candy_cane_necklace.mhclo"
+dest_files=["res://.godot/imported/elvs_candy_cane_necklace.mhclo-3a7946113616f8d346e3dc6d0b6b38ca.res"]
+
+[params]
+

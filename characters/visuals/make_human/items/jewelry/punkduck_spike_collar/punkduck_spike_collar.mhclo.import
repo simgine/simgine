@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://04jnej4wnxsr"
+path="res://.godot/imported/punkduck_spike_collar.mhclo-238ef8aee82c4b1cbe5026c88d60aeb9.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_spike_collar/punkduck_spike_collar.mhclo"
+dest_files=["res://.godot/imported/punkduck_spike_collar.mhclo-238ef8aee82c4b1cbe5026c88d60aeb9.res"]
+
+[params]
+

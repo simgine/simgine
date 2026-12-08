@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://owdeo421j7tr"
+path="res://.godot/imported/makehuman_medal.obj-3c93d290f325cbcd6733433f92224f6d.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_makehuman_medal/makehuman_medal.obj"
+dest_files=["res://.godot/imported/makehuman_medal.obj-3c93d290f325cbcd6733433f92224f6d.res"]
+
+[params]
+

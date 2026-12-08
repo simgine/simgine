@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://cvv4rfyd6p8um"
+path="res://.godot/imported/heroine_lightning_earrings.mhmat-291abf0115aecff5bfa5f84c3db16d86.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/culturalibre_heroine_lightning_earrings/heroine_lightning_earrings.mhmat"
+dest_files=["res://.godot/imported/heroine_lightning_earrings.mhmat-291abf0115aecff5bfa5f84c3db16d86.res"]
+
+[params]
+

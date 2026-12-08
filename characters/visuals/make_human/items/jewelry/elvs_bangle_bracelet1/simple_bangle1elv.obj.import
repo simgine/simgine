@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://c8y10s2s7176k"
+path="res://.godot/imported/simple_bangle1elv.obj-a0793e01fe20328536ab93e915429b8f.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_bangle_bracelet1/simple_bangle1elv.obj"
+dest_files=["res://.godot/imported/simple_bangle1elv.obj-a0793e01fe20328536ab93e915429b8f.res"]
+
+[params]
+

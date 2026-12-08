@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://bniwmvtgosttm"
+path="res://.godot/imported/anklet1_quad.obj-aa9007c4434f078ef3add27a91b69993.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_chunky_chain_anklet/anklet1_quad.obj"
+dest_files=["res://.godot/imported/anklet1_quad.obj-aa9007c4434f078ef3add27a91b69993.res"]
+
+[params]
+

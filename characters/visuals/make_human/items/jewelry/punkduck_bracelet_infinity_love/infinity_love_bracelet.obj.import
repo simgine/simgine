@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://b4w1ygqa146q"
+path="res://.godot/imported/infinity_love_bracelet.obj-a1886f43fb1283b252c04132e40d67c2.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_bracelet_infinity_love/infinity_love_bracelet.obj"
+dest_files=["res://.godot/imported/infinity_love_bracelet.obj-a1886f43fb1283b252c04132e40d67c2.res"]
+
+[params]
+

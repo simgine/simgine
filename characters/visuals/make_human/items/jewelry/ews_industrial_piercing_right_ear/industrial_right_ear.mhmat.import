@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://b36k0e4v024sv"
+path="res://.godot/imported/industrial_right_ear.mhmat-e227ec9abade8a3ed219ce11f3acf009.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/ews_industrial_piercing_right_ear/industrial_right_ear.mhmat"
+dest_files=["res://.godot/imported/industrial_right_ear.mhmat-e227ec9abade8a3ed219ce11f3acf009.res"]
+
+[params]
+

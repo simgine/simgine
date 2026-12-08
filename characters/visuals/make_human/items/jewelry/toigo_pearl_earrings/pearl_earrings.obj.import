@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://ds7sdfqgvk2lk"
+path="res://.godot/imported/pearl_earrings.obj-8f95e21e647d9667a629da4bd028e924.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/toigo_pearl_earrings/pearl_earrings.obj"
+dest_files=["res://.godot/imported/pearl_earrings.obj-8f95e21e647d9667a629da4bd028e924.res"]
+
+[params]
+

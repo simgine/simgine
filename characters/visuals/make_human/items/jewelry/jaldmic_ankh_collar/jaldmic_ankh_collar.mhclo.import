@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.proxy_importer"
+type="Resource"
+uid="uid://dnffsibd7yfrd"
+path="res://.godot/imported/jaldmic_ankh_collar.mhclo-55cf6c0306f3c31bc4df2f043a20799d.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/jaldmic_ankh_collar/jaldmic_ankh_collar.mhclo"
+dest_files=["res://.godot/imported/jaldmic_ankh_collar.mhclo-55cf6c0306f3c31bc4df2f043a20799d.res"]
+
+[params]
+

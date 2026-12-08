@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://cgdqbo0hniit3"
+path="res://.godot/imported/elvs_anklet_pearls1.mhmat-4d9b511a3544686c81f95223d6d7599c.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_pearl_anklet_1/elvs_anklet_pearls1.mhmat"
+dest_files=["res://.godot/imported/elvs_anklet_pearls1.mhmat-4d9b511a3544686c81f95223d6d7599c.res"]
+
+[params]
+

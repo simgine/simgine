@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://cpgrffttuk3xy"
+path="res://.godot/imported/namfashionnecklace.obj-1d0ae666e2f964ea1726fed4eb7cdaf1.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_necklace_native_american_fashion/namfashionnecklace.obj"
+dest_files=["res://.godot/imported/namfashionnecklace.obj-1d0ae666e2f964ea1726fed4eb7cdaf1.res"]
+
+[params]
+

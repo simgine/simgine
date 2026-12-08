@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.obj_importer"
+type="Resource"
+uid="uid://5hgllo0ikwur"
+path="res://.godot/imported/elvs_interlockrings_anklet1.obj-4cf2551947d3b11d2d60f6c1249e689b.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/elvs_interlocking_rings_anklet1/elvs_interlockrings_anklet1.obj"
+dest_files=["res://.godot/imported/elvs_interlockrings_anklet1.obj-4cf2551947d3b11d2d60f6c1249e689b.res"]
+
+[params]
+

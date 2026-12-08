@@ -1,0 +1,14 @@
+[remap]
+
+importer="make_human.mhmat_importer"
+type="Resource"
+uid="uid://cq5k3jj5vqbco"
+path="res://.godot/imported/twisted_pearl_necklace.mhmat-b0fbf7f7eb33ad5cd0686fe9bd42c313.res"
+
+[deps]
+
+source_file="res://characters/visuals/make_human/items/jewelry/punkduck_twisted_pearl_necklace/twisted_pearl_necklace.mhmat"
+dest_files=["res://.godot/imported/twisted_pearl_necklace.mhmat-b0fbf7f7eb33ad5cd0686fe9bd42c313.res"]
+
+[params]
+

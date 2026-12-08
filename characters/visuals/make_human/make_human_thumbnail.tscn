@@ -10,7 +10,7 @@
 [ext_resource type="Resource" uid="uid://b4c2lnu65dm3s" path="res://characters/visuals/make_human/data/poses/callharvey3d_standingnatural/callharvey3d_standingnatural.bvh" id="8_fakd8"]
 [ext_resource type="Script" uid="uid://t652tsj6eqg8" path="res://characters/look_swatch.gd" id="9_swatch"]
 
-[sub_resource type="Resource" id="Resource_my1d4"]
+[sub_resource type="Resource" id="Resource_hau3i"]
 resource_local_to_scene = true
 script = ExtResource("7_look")
 items = Dictionary[ExtResource("2_ien3r"), ExtResource("9_swatch")]({
@@ -20,8 +20,8 @@ ExtResource("5_l3p8a"): null,
 ExtResource("6_xeu00"): null
 })
 
-[node name="MakeHumanThumbnailScene" unique_id=344067901 instance=ExtResource("1_visual")]
-look = SubResource("Resource_my1d4")
+[node name="MakeHumanThumbnail" unique_id=344067901 instance=ExtResource("1_visual")]
+look = SubResource("Resource_hau3i")
 
 [node name="Skeleton" parent="." index="0" unique_id=338036088]
 pose = ExtResource("8_fakd8")
